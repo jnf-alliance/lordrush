@@ -1,0 +1,53 @@
+# [JNF] JustForFun — Lordrush event board
+
+Event schedule and how-to-play guides for our alliance on server 58.
+
+- **Website:** `https://<your-github-username>.github.io/<repo-name>/`
+- **Calendar feed:** `https://<your-github-username>.github.io/<repo-name>/events.ics`
+
+Members subscribe to the feed once (buttons on the website). When the schedule changes here, their calendars update on their own. Google Calendar can take several hours to pick up changes, so post last-minute changes in alliance chat too.
+
+## Editing events (officers)
+
+Everything comes from **`events.json`**. Edit it on GitHub (open the file, tap the pencil icon, then **Commit changes**). The site and calendar rebuild automatically in about a minute.
+
+Each event looks like this:
+
+```json
+{
+  "name": "Bear Trap 1",
+  "start": "2026-12-04T00:00:00Z",
+  "everyDays": 2,
+  "minutes": 30,
+  "confirmed": true,
+  "reminderMinutes": 15,
+  "cadence": "Every 2 days at 00:00 UTC, 30 minutes",
+  "source": "https://lordrushhub.com/events/bear-hunt/",
+  "guide": ["Tip one.", "Tip two."]
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `name` | Event name shown everywhere |
+| `start` | Any one real start time, **in UTC**, written exactly like `2026-12-04T00:00:00Z` |
+| `everyDays` | How often it repeats, in days (2, 7, 14, 28…) |
+| `minutes` | How long it lasts (30 = half hour, 1440 = 1 day, 10080 = 1 week) |
+| `confirmed` | `true` once we've seen it repeat on schedule; `false` shows a "best guess" tag |
+| `window` | Optional. `true` means the event can be run any time in this period, at a time R4/R5 pick |
+| `reminderMinutes` | Optional calendar alert before it starts |
+| `cadence` | Plain-English schedule shown on the page |
+| `source` | Optional link to a full guide |
+| `guide` | Short how-to-play tips |
+
+**Fixing a wrong guess:** if an event shows up on a different day than the board says, change its `start` to the real start time and adjust `everyDays`. Set `confirmed` to `true` once it's right.
+
+If the build fails (red X on the Actions tab), open the run and read the error. It names the event and field with the problem. The usual cause is a missing comma or quote in `events.json`.
+
+## Building locally (optional)
+
+```
+node build.mjs
+```
+
+Output goes to `_site/`. No dependencies needed.

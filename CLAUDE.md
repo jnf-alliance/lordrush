@@ -1,0 +1,35 @@
+# CLAUDE.md
+
+Event board and calendar feed for the [JNF] JustForFun alliance in the mobile game Lordrush (server 58). Members view the website and subscribe to the `.ics` feed; officers (R4/R5) keep the schedule current.
+
+## How it works
+
+- `events.json` is the single source of truth. The page and the calendar feed are both generated from it. Never hard-code event data anywhere else.
+- `index.html` is a self-contained page (inline CSS/JS, Google Fonts only). It fetches `events.json` at runtime and computes occurrences in the viewer's time zone.
+- `build.mjs` validates `events.json`, writes `_site/events.ics` (RFC 5545, recurring via `RRULE:FREQ=DAILY;INTERVAL=everyDays`), and copies the page and data into `_site/`. Node built-ins only, no dependencies; keep it that way.
+- `.github/workflows/deploy.yml` runs the build on every push to `main` and deploys `_site/` to GitHub Pages.
+
+## Rules
+
+- All times are UTC, written exactly as `2026-12-04T00:00:00Z`. Most Lordrush events start at 00:00 UTC. The user is in US Eastern time; convert anything he gives in local time (EST is UTC-5, EDT is UTC-4).
+- `start` can be any real past or future occurrence; recurrence is computed from it. When an event shows up on a different day than predicted, move `start` to the observed occurrence rather than piling on exceptions.
+- `confirmed: false` means the cadence is a best guess borrowed from Kingshot (a very similar game whose schedule matched ours when checked in Dec 2026). Only set `confirmed: true` when the user says he saw it repeat on schedule.
+- `window: true` means the game opens a window and R4/R5 choose when to actually run the event inside it (e.g. Viking Vengeance). Don't present windows as "the event runs the whole time".
+- Alliance Championship is tracked as its sign-up day only; R4/R5 run the rest.
+- Keep the UIDs stable (derived from the event name + server). Renaming an event changes its UID, which makes subscribers' calendars drop the old event and add a new one; mention this when renaming.
+- Guide text is short, plain, imperative tips. Summarize sources in your own words and put the link in `source`; don't paste copied text. Don't invent mechanics: if you don't know how an event works, leave `guide` empty.
+
+## Before committing
+
+1. `node build.mjs` must succeed (it exits non-zero and names the bad event/field if `events.json` is invalid).
+2. Sanity-check `_site/events.ics` for the events you changed.
+3. If you changed `index.html`, make sure it still works with no build step (it's served as-is) and on a narrow phone screen.
+4. Commit with a message that says what changed in the schedule, e.g. `Viking Vengeance: confirmed every 2 weeks, Tue-Thu`.
+
+Never commit `_site/`.
+
+## Known gaps / ideas
+
+- One-off events (e.g. the specific Viking run time R4/R5 pick) aren't supported yet: every event currently repeats. A likely shape is an optional `everyDays` (omit = one-off, no RRULE) or an `exceptions`/`extra` list.
+- Trap 2 for Bear Trap hasn't been added; its time slot is unknown.
+- All Out's 28-day cadence is a pure guess.

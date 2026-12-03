@@ -1,0 +1,109 @@
+{
+  "alliance": "[JNF] JustForFun",
+  "server": "58",
+  "events": [
+    {
+      "name": "Bear Trap 1",
+      "start": "2026-12-04T00:00:00Z",
+      "everyDays": 2,
+      "minutes": 30,
+      "confirmed": true,
+      "reminderMinutes": 15,
+      "cadence": "Every 2 days at 00:00 UTC, 30 minutes",
+      "source": "https://lordrushhub.com/events/bear-hunt/",
+      "guide": [
+        "R4+ set the time for Trap 1 and Trap 2. The two slots can't overlap.",
+        "Rally the Raging Bear as much as you can during the 30 minutes.",
+        "Bear rallies cost no stamina and have no cap, so start or join as many as you can.",
+        "Rewards come from your own total damage. Forgehammers start at the 325K damage tier.",
+        "Contribute to Trap Enhancement before the hunt. It resets after every hunt, and anything past max level is wasted.",
+        "Don't leave the alliance until rewards are tallied. Leaving loses your rewards, even if you rejoin."
+      ]
+    },
+    {
+      "name": "Alliance Championship sign-up",
+      "start": "2026-11-30T00:00:00Z",
+      "everyDays": 7,
+      "minutes": 1440,
+      "confirmed": false,
+      "cadence": "Weekly. Sign up on day 1 (Monday UTC). R4/R5 run the event after that.",
+      "guide": [
+        "Sign up on the first day. If you miss it, you can't play that week.",
+        "R4/R5 assign lanes and run the event.",
+        "Once lanes are set, do NOT change yours. It breaks the battle plan."
+      ],
+      "reminderMinutes": 60
+    },
+    {
+      "name": "Hall of Lords",
+      "start": "2026-11-30T00:00:00Z",
+      "everyDays": 14,
+      "minutes": 10080,
+      "confirmed": false,
+      "cadence": "About every 2 weeks, starting Monday",
+      "source": "https://lordrushhub.com/events/hall-of-governors/",
+      "guide": [
+        "A points race with one stage per day. Edition 1 runs City Construction, Hero Development, Train Troops, Beast Slay, then Power Boost.",
+        "Save speedups and upgrades for the stage that scores them, not the first day.",
+        "Total Ranking adds up every stage. Scoring steadily every day beats one big day.",
+        "Later editions change the stages, so check the in-game screen each time."
+      ]
+    },
+    {
+      "name": "Hero Roulette",
+      "start": "2026-12-01T00:00:00Z",
+      "everyDays": 14,
+      "minutes": 4320,
+      "confirmed": false,
+      "cadence": "About every 2 weeks, Tuesday to Thursday (day 2 of Hall of Lords)",
+      "guide": [
+        "Spin with Lucky Chips to collect hero shards.",
+        "Spins count toward Hall of Lords on stages that score them, so line the two up."
+      ]
+    },
+    {
+      "name": "Viking Vengeance",
+      "start": "2026-12-01T00:00:00Z",
+      "everyDays": 14,
+      "minutes": 4320,
+      "confirmed": false,
+      "cadence": "Window every 2 weeks, Tuesday to Thursday. We run it once in this window at a time R4/R5 set. Watch alliance chat.",
+      "source": "https://lordrushhub.com/events/viking-vengeance/",
+      "guide": [
+        "R4/R5 pick the run time and announce it. Be online when it starts, since some waves only hit players who are online.",
+        "20 Viking waves across two invasions. Join both, since each one pays out.",
+        "Surviving waves earns Defense Points. Reinforcing other towns or the HQ also earns points.",
+        "Milestone Alliance Tokens need both your own points and the alliance total to hit the goal.",
+        "Requires Town Center 7+. Don't leave the alliance during the event."
+      ],
+      "window": true
+    },
+    {
+      "name": "Sanctuary Battle",
+      "start": "2026-12-01T00:00:00Z",
+      "everyDays": 7,
+      "minutes": 5760,
+      "confirmed": false,
+      "cadence": "Weekly through an 8-week season. Battles last 2 hours at a time R4+ choose.",
+      "source": "https://lordrushhub.com/events/sanctuary-battle/",
+      "guide": [
+        "Be in the alliance by 00:00 UTC on battle day or you can't fight.",
+        "Join the rally that beats the Rebels so you get participation rewards.",
+        "Hold a Sanctuary for 30 minutes to take full control.",
+        "Use Sanctuary Teleport (Alliance Tech) to move next to the target from 10 minutes before the battle."
+      ]
+    },
+    {
+      "name": "All Out",
+      "start": "2026-12-04T00:00:00Z",
+      "everyDays": 28,
+      "minutes": 2880,
+      "confirmed": false,
+      "cadence": "Every few weeks (guessing every 4), Friday to Saturday",
+      "guide": [
+        "A kill event: points come from defeating enemy troops while attacking or defending.",
+        "Watch your infirmary capacity so you don't lose troops outright."
+      ]
+    }
+  ]
+}

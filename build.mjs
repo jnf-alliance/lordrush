@@ -1,0 +1,53 @@
+// Builds the site into _site/: copies the page and events.json, and generates events.ics.
+// Run locally with: node build.mjs   (no dependencies needed)
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
+
+const data = JSON.parse(readFileSync('events.json', 'utf8'));
+const required = ['name', 'start', 'everyDays', 'minutes', 'cadence'];
+
+const errors = [];
+data.events.forEach((e, i) => {
+  for (const k of required) if (e[k] === undefined) errors.push(`Event ${i + 1} (${e.name ?? '?'}) is missing "${k}"`);
+  if (e.start && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(e.start)) errors.push(`${e.name}: start must look like 2026-12-04T00:00:00Z`);
+  if (e.everyDays !== undefined && !(Number.isInteger(e.everyDays) && e.everyDays > 0)) errors.push(`${e.name}: everyDays must be a whole number above 0`);
+  if (e.minutes !== undefined && !(Number.isInteger(e.minutes) && e.minutes > 0)) errors.push(`${e.name}: minutes must be a whole number above 0`);
+});
+if (errors.length) { console.error('events.json has problems:\n- ' + errors.join('\n- ')); process.exit(1); }
+
+const stamp = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+const text = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+// RFC 5545: lines longer than 75 octets are folded with CRLF + space
+const fold = line => {
+  const out = []; let cur = '';
+  for (const ch of line) {
+    if (Buffer.byteLength(cur + ch) > (out.length ? 74 : 75)) { out.push(cur); cur = ''; }
+    cur += ch;
+  }
+  out.push(cur);
+  return out.join('\r\n ');
+};
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+const now = stamp(new Date());
+const lines = [
+  'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//JNF//Lordrush Events//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+  `X-WR-CALNAME:${text(data.alliance + ' Lordrush Events')}`, 'REFRESH-INTERVAL;VALUE=DURATION:PT6H', 'X-PUBLISHED-TTL:PT6H'
+];
+for (const e of data.events) {
+  const start = new Date(e.start);
+  const end = new Date(start.getTime() + e.minutes * 60000);
+  const desc = e.cadence + (e.confirmed ? '' : ' (best guess - check in game)') +
+    (e.guide?.length ? '\n\n' + e.guide.map(g => '- ' + g).join('\n') : '') + (e.source ? '\n\nGuide: ' + e.source : '');
+  lines.push('BEGIN:VEVENT', `UID:${slug(e.name)}-s${data.server}@jnf-lordrush`, `DTSTAMP:${now}`,
+    `DTSTART:${stamp(start)}`, `DTEND:${stamp(end)}`, `RRULE:FREQ=DAILY;INTERVAL=${e.everyDays}`,
+    `SUMMARY:${text(e.name + (e.window ? ' window' : ''))}`, `DESCRIPTION:${text(desc)}`);
+  if (e.reminderMinutes) lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${text(e.name + ' starts soon')}`, `TRIGGER:-PT${e.reminderMinutes}M`, 'END:VALARM');
+  lines.push('END:VEVENT');
+}
+lines.push('END:VCALENDAR');
+
+mkdirSync('_site', { recursive: true });
+writeFileSync('_site/events.ics', lines.map(fold).join('\r\n') + '\r\n');
+copyFileSync('index.html', '_site/index.html');
+copyFileSync('events.json', '_site/events.json');
+console.log(`Built _site/ with ${data.events.length} events.`);

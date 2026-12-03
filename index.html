@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alliance Event Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a war-council notice board, brisk and practical for a game alliance
+   IDEA: the banner nailed to the keep gate: what's next, when, be there
+   PICTURE: the next event as a big banner with a live countdown in your own time
+   COLOUR and TYPE: deep pine field, bone text, ember red for "act now"; Cinzel titles, Inter body
+   LAYOUT: banner band, then calendar buttons, then the schedule list, then event guides */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f1ea,#0e1714);--ink:light-dark(#16201c,#ece8de);--mut:light-dark(#5b665f,#9ba69f);
+--band:light-dark(#173328,#173328);--bandInk:#f1ede2;--line:light-dark(#d9d3c6,#26332d);
+--card:light-dark(#fffdf8,#14201b);--ember:#e2462b;--emberInk:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
+.hero{background:var(--band);color:var(--bandInk);position:relative;overflow:hidden}
+.hero svg.crest{position:absolute;right:-40px;top:-30px;width:320px;height:320px;opacity:.12;pointer-events:none}
+.kicker{font-size:14px;color:#b9c9bf;margin:0 0 10px}
+.hero h1{font-size:clamp(34px,6vw,52px)}
+.next{margin-top:24px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end}
+.ename{font-family:Cinzel,Georgia,serif;font-size:clamp(28px,4.5vw,44px);margin:4px 0}
+.when{font-size:18px;color:#d8e2db}.utc{font-size:14px;color:#9fb4a8}
+.cd{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.cd div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 12px;text-align:center;min-width:72px}
+.cd b{display:block;font:700 clamp(28px,5vw,40px)/1 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.cd span{font-size:13px;color:#b9c9bf}
+.live{display:inline-block;background:var(--ember);color:var(--emberInk);font-weight:600;border-radius:999px;padding:6px 14px;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;font:600 16px Inter,sans-serif;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--ember);border-color:var(--ember);color:var(--emberInk)}
+.btn:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+.note{color:var(--mut);font-size:14px;margin:12px 0 0;max-width:70ch}
+.sched{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sched li{display:grid;grid-template-columns:9.5em minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.t{font:600 20px/1.2 Inter,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.d{font-size:14px;color:var(--mut);white-space:nowrap}
+.sched .nm{font-weight:600}.sched .u{font-size:14px;color:var(--mut);white-space:nowrap}
+.tag{font-size:13px;font-weight:600;color:var(--ember);white-space:nowrap}
+.guides{display:grid;gap:16px}
+.guide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.guide ul{margin:0;padding-left:20px}.guide li{margin:6px 0}.guide a,.meta a{color:var(--ember);font-weight:600}
+.guide h3{font-size:22px;margin-bottom:6px}
+.meta{color:var(--mut);font-size:14px;margin:0 0 12px}
+.guess{display:inline-block;vertical-align:middle;font:600 12px Inter,sans-serif;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 8px;margin-left:6px}
+.now{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nowl{font-size:14px;color:#b9c9bf}
+.chip{background:var(--ember);color:#fff;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600;white-space:nowrap}
+.sched li.on .t{color:var(--ember)}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:12px 14px;color:var(--mut);font-size:15px}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 40px}
+@media(max-width:600px){.next{grid-template-columns:1fr}.cd{justify-content:flex-start}
+.sched li{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.sched li .who{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero band">
+  <svg class="crest" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 88 18v30c0 24-17 40-38 48C29 88 12 72 12 48V18Z" fill="#fff"/><path d="M30 40l20-14 20 14v22H30Z" fill="#173328"/></svg>
+  <div class="wrap">
+    <p class="kicker">Lordrush · [JNF] JustForFun event board · Server 58</p>
+    <h1>Next up</h1>
+    <div class="next">
+      <div>
+        <div class="ename" id="nName">Loading…</div>
+        <div class="when" id="nWhen"></div>
+        <div class="utc" id="nUtc"></div>
+      </div>
+      <div class="cd" id="cd" aria-live="polite"></div>
+    </div>
+    <div class="now" id="now"></div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Next two weeks</h2>
+    <ul class="sched" id="sched"></ul>
+    <p class="note">Times are in your time zone. Events marked <b>best guess</b> follow the usual rotation for this style of game and haven't been confirmed on our server yet. Always check the in-game Events screen.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Add every event to your calendar</h2>
+    <p class="note" style="margin:0 0 14px">Subscribe once. When officers update the schedule, your calendar picks up the change on its own (Google can take several hours).</p>
+    <div class="btns" id="subBtn" style="margin-bottom:16px"></div>
+    <h2 style="margin-top:36px">Events and how to play</h2>
+    <div class="guides" id="guides"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>More guides</h2>
+    <div class="btns">
+      <a class="btn" href="https://lordrushhub.com/events/">All Lordrush events</a>
+      <a class="btn" href="https://lordrushhub.com/guides/">Lordrush Hub guides</a>
+    </div>
+  </div>
+</section>
+
+<footer>All times are set in UTC and converted to your local time. Event guides summarized from Lordrush Hub.</footer>
+
+<script>
+{
+let EVENTS = [];
+
+const H = 60, D = 1440, DAY = 864e5;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fTime = t => new Date(t).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
+const fDay = t => new Date(t).toLocaleDateString([], {weekday:'short', month:'short', day:'numeric'});
+const fUtc = t => new Date(t).toLocaleString('en-GB', {timeZone:'UTC', weekday:'short', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) + ' UTC';
+const tz = (() => { try { return new Date().toLocaleTimeString([], {timeZoneName:'short'}).split(' ').pop(); } catch(e) { return ''; } })();
+const gStamp = t => new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+const dur = e => e.minutes * 6e4;
+const fLen = m => m >= D ? (m / D) + (m === D ? ' day' : ' days') : m >= H ? (m / H) + ' hr' : m + ' min';
+const badge = e => e.confirmed ? '' : '<span class="guess">best guess</span>';
+
+function occurrences(e, from, until) {
+  const out = []; const p = e.everyDays * DAY;
+  let k = Math.max(0, Math.ceil((from - e.start - dur(e)) / p));
+  for (;; k++) { const t = e.start + k * p; if (t > until) break; if (t + dur(e) > from) out.push(t); }
+  return out;
+}
+function gLink(e) {
+  const q = new URLSearchParams({ action:'TEMPLATE', text:'Lordrush: ' + e.name,
+    dates: gStamp(e.start) + '/' + gStamp(e.start + dur(e)),
+    details: '[JNF] alliance event. ' + e.cadence + (e.confirmed ? '' : ' (best guess, check in game)') });
+  q.set('recur', 'RRULE:FREQ=DAILY;INTERVAL=' + e.everyDays);
+  return 'https://calendar.google.com/calendar/render?' + q.toString();
+}
+
+const feed = new URL('events.ics', location.href);
+const webcal = 'webcal://' + feed.host + feed.pathname;
+document.getElementById('subBtn').innerHTML = `
+  <a class="btn primary" href="${esc('https://calendar.google.com/calendar/render?cid=' + encodeURIComponent(webcal))}">Subscribe in Google Calendar</a>
+  <a class="btn" href="${esc(webcal)}">Subscribe on iPhone / Apple</a>
+  <button class="btn" id="copyFeed" type="button">Copy feed link</button>`;
+document.getElementById('copyFeed').addEventListener('click', async ev => {
+  try { await navigator.clipboard.writeText(feed.href); ev.target.textContent = 'Copied'; } catch (e) { ev.target.textContent = feed.href; }
+});
+
+function renderGuides() {
+document.getElementById('guides').innerHTML = EVENTS.map(e => `
+  <article class="guide">
+    <h3>${esc(e.name)} ${badge(e)}</h3>
+    <p class="meta">${esc(e.cadence)}</p>
+    ${e.guide.length ? '<ul>' + e.guide.map(g => `<li>${esc(g)}</li>`).join('') + '</ul>' : '<div class="empty">Strategy notes not added yet.</div>'}
+    <div class="btns" style="margin-top:14px">
+      <a class="btn" href="${esc(gLink(e))}">Add to Google Calendar</a>
+      ${e.source ? `<a class="btn" href="${esc(e.source)}">Full guide</a>` : ''}
+    </div>
+  </article>`).join('');
+}
+
+function render() {
+  const now = Date.now();
+  const all = EVENTS.flatMap(e => occurrences(e, now, now + 14 * DAY).map(t => ({e, t}))).sort((a,b) => a.t - b.t);
+  const live = all.filter(x => x.t <= now);
+  const n = all.find(x => x.t > now);
+  document.getElementById('nName').textContent = n.e.name;
+  document.getElementById('nWhen').textContent = fDay(n.t) + ' at ' + fTime(n.t) + (tz ? ' ' + tz : '');
+  document.getElementById('nUtc').textContent = fUtc(n.t) + (n.e.confirmed ? '' : ' · best guess');
+  let s = Math.floor((n.t - now) / 1000);
+  const parts = [['days', Math.floor(s / 86400)], ['hrs', Math.floor(s % 86400 / 3600)], ['min', Math.floor(s % 3600 / 60)], ['sec', s % 60]];
+  document.getElementById('cd').innerHTML = parts.filter((p, i) => i || p[1]).map(p => `<div><b>${String(p[1]).padStart(2,'0')}</b><span>${p[0]}</span></div>`).join('');
+  document.getElementById('now').innerHTML = live.length ? '<span class="nowl">Happening now:</span> ' + live.map(x => {
+    const left = x.t + dur(x.e) - now, h = Math.floor(left / 36e5);
+    return `<span class="chip">${esc(x.e.name)}${x.e.window ? ' window' : ''} · ends in ${h >= 24 ? Math.floor(h / 24) + 'd ' + (h % 24) + 'h' : h + 'h ' + Math.floor(left % 36e5 / 6e4) + 'm'}</span>`;
+  }).join('') : '';
+  document.getElementById('sched').innerHTML = all.map(x => `
+    <li class="${x.t <= now ? 'on' : ''}">
+      <div><div class="t">${esc(fTime(x.t))}</div><div class="d">${esc(fDay(x.t))}</div></div>
+      <div class="who"><div class="nm">${esc(x.e.name)} ${badge(x.e)}</div><div class="u">${esc(fUtc(x.t))} · ${x.e.window ? fLen(x.e.minutes) + ' window, run time set by R4/R5' : fLen(x.e.minutes)}</div></div>
+      <div class="tag">${x.t <= now ? 'Live' : x === n ? 'Next' : ''}</div>
+    </li>`).join('');
+}
+fetch('events.json', {cache: 'no-cache'}).then(r => r.json()).then(data => {
+  EVENTS = data.events.map(e => ({...e, start: Date.parse(e.start)}));
+  renderGuides(); render(); setInterval(render, 1000);
+}).catch(() => { document.getElementById('nName').textContent = 'Could not load events.json'; });
+}
+</script>
+</body>
+</html>

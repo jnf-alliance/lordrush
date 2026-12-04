@@ -21,6 +21,22 @@
       ]
     },
     {
+      "name": "Bear Trap 2",
+      "start": "2026-12-04T20:30:00Z",
+      "everyDays": 2,
+      "minutes": 30,
+      "confirmed": false,
+      "reminderMinutes": 15,
+      "cadence": "Every 2 days at 20:30 UTC, 30 minutes",
+      "source": "https://lordrushhub.com/events/bear-hunt/",
+      "seen": [
+        "2026-12-04T20:30:00Z"
+      ],
+      "guide": [
+        "Same hunt as Bear Trap 1, in the second time slot. The Bear Trap 1 tips apply here too."
+      ]
+    },
+    {
       "name": "Alliance Championship sign-up",
       "start": "2026-11-30T00:00:00Z",
       "everyDays": 7,
@@ -124,6 +140,9 @@
       "confirmed": false,
       "reminderMinutes": 30,
       "cadence": "Every 3 days (best guess). Our outpost's protection ends. Be ready to defend. If the timer resets after a fight, update start to the new end time.",
+      "seen": [
+        "2026-12-05T22:31:00Z"
+      ],
       "guide": []
     },
     {
@@ -135,6 +154,9 @@
       "confirmed": false,
       "reminderMinutes": 30,
       "cadence": "Every 3 days (best guess). Our outpost's protection ends. Be ready to defend. If the timer resets after a fight, update start to the new end time.",
+      "seen": [
+        "2026-12-06T01:20:00Z"
+      ],
       "guide": []
     },
     {
@@ -146,6 +168,9 @@
       "confirmed": false,
       "reminderMinutes": 30,
       "cadence": "Every 3 days (best guess). Our outpost's protection ends. Be ready to defend. If the timer resets after a fight, update start to the new end time.",
+      "seen": [
+        "2026-12-06T08:55:00Z"
+      ],
       "guide": []
     },
     {
@@ -157,6 +182,9 @@
       "confirmed": false,
       "reminderMinutes": 30,
       "cadence": "Every 3 days (best guess). Our outpost's protection ends. Be ready to defend. If the timer resets after a fight, update start to the new end time.",
+      "seen": [
+        "2026-12-07T00:08:00Z"
+      ],
       "guide": []
     },
     {
@@ -168,6 +196,9 @@
       "confirmed": false,
       "reminderMinutes": 30,
       "cadence": "Every 3 days (best guess). Our outpost's protection ends. Be ready to defend. If the timer resets after a fight, update start to the new end time.",
+      "seen": [
+        "2026-12-07T14:44:00Z"
+      ],
       "guide": []
     },
     {

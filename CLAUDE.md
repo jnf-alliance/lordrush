@@ -38,5 +38,4 @@ Never commit `_site/`.
 
 - A recurring event can't have a one-time extra or skipped occurrence. Add a separate one-off event instead, or move `start`.
 - Most existing events have no `seen` entries yet. Add them as the user reports sightings.
-- Trap 2 for Bear Trap hasn't been added; its time slot is unknown.
 - All Out's 28-day cadence is a pure guess.

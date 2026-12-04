@@ -176,16 +176,28 @@ document.getElementById('copyFeed').addEventListener('click', async ev => {
 });
 
 function renderGuides() {
-document.getElementById('guides').innerHTML = EVENTS.filter(e => !isPost(e)).map(e => `
+  // Events sharing a guideGroup (e.g. Bear Trap 1 and 2) get one card, in order of first appearance.
+  const groups = new Map();
+  for (const e of EVENTS.filter(e => !isPost(e))) {
+    const key = e.guideGroup ?? e.name;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(e);
+  }
+  document.getElementById('guides').innerHTML = [...groups].map(([title, evs]) => {
+    const one = evs.length === 1;
+    const guide = evs.flatMap(e => e.guide ?? []);
+    const source = evs.find(e => e.source)?.source;
+    return `
   <article class="guide">
-    <h3>${esc(e.name)} ${badge(e)}</h3>
-    <p class="meta">${esc(e.cadence)}</p>
-    ${e.guide.length ? '<ul>' + e.guide.map(g => `<li>${esc(g)}</li>`).join('') + '</ul>' : '<div class="empty">Strategy notes not added yet.</div>'}
+    <h3>${esc(title)} ${one ? badge(evs[0]) : ''}</h3>
+    ${evs.map((e, i) => `<p class="meta"${i < evs.length - 1 ? ' style="margin-bottom:4px"' : ''}>${one ? '' : `<b>${esc(e.name)}:</b> `}${esc(e.cadence)} ${one ? '' : badge(e)}</p>`).join('')}
+    ${guide.length ? '<ul>' + guide.map(g => `<li>${esc(g)}</li>`).join('') + '</ul>' : '<div class="empty">Strategy notes not added yet.</div>'}
     <div class="btns" style="margin-top:14px">
-      <a class="btn" href="${esc(gLink(e))}">Add to Google Calendar</a>
-      ${e.source ? `<a class="btn" href="${esc(e.source)}">Full guide</a>` : ''}
+      ${evs.map(e => `<a class="btn" href="${esc(gLink(e))}">Add ${one ? 'to' : esc(e.name) + ' to'} Google Calendar</a>`).join('')}
+      ${source ? `<a class="btn" href="${esc(source)}">Full guide</a>` : ''}
     </div>
-  </article>`).join('');
+  </article>`;
+  }).join('');
 }
 
 function render() {

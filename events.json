@@ -4,6 +4,7 @@
   "events": [
     {
       "name": "Bear Trap 1",
+      "guideGroup": "Bear Trap",
       "start": "2026-12-04T00:00:00Z",
       "everyDays": 2,
       "minutes": 30,
@@ -12,16 +13,14 @@
       "cadence": "Every 2 days at 00:00 UTC, 30 minutes",
       "source": "https://lordrushhub.com/events/bear-hunt/",
       "guide": [
-        "R4+ set the time for Trap 1 and Trap 2. The two slots can't overlap.",
-        "Rally the Raging Bear as much as you can during the 30 minutes.",
-        "Bear rallies cost no stamina and have no cap, so start or join as many as you can.",
-        "Rewards come from your own total damage. Forgehammers start at the 325K damage tier.",
-        "Contribute to Trap Enhancement before the hunt. It resets after every hunt, and anything past max level is wasted.",
-        "Don't leave the alliance until rewards are tallied. Leaving loses your rewards, even if you rejoin."
+        "When joining bear rallies, use Rita, Miko, Sebastian or Hyeri as your left hero. They boost lethality, which means more points.",
+        "Send your best marches to the biggest rallies, then send your other troops to the remaining rallies for extra points.",
+        "If you start a bear rally, put your best heroes on it. Save Rita, Miko, Sebastian and Hyeri as leaders for the rallies you join."
       ]
     },
     {
       "name": "Bear Trap 2",
+      "guideGroup": "Bear Trap",
       "start": "2026-12-04T20:30:00Z",
       "everyDays": 2,
       "minutes": 30,
@@ -32,9 +31,7 @@
       "seen": [
         "2026-12-04T20:30:00Z"
       ],
-      "guide": [
-        "Same hunt as Bear Trap 1, in the second time slot. The Bear Trap 1 tips apply here too."
-      ]
+      "guide": []
     },
     {
       "name": "Alliance Championship sign-up",

@@ -16,6 +16,7 @@ data.events.forEach((e, i) => {
   if (e.start && !utc.test(e.start)) errors.push(`${e.name}: start must look like 2026-12-04T00:00:00Z`);
   if (e.everyDays !== undefined && !(Number.isInteger(e.everyDays) && e.everyDays > 0)) errors.push(`${e.name}: everyDays must be a whole number above 0`);
   if (e.minutes !== undefined && !(Number.isInteger(e.minutes) && e.minutes > 0)) errors.push(`${e.name}: minutes must be a whole number above 0`);
+  if (e.guideGroup !== undefined && !(typeof e.guideGroup === 'string' && e.guideGroup.trim())) errors.push(`${e.name}: guideGroup must be a name like "Bear Trap"`);
   if (e.category !== undefined && !categories.includes(e.category)) errors.push(`${e.name}: category must be one of: ${categories.join(', ')} (or left out)`);
 });
 if (errors.length) { console.error('events.json has problems:\n- ' + errors.join('\n- ')); process.exit(1); }
@@ -43,8 +44,10 @@ for (const e of data.events) {
   const start = new Date(e.start);
   const end = new Date(start.getTime() + e.minutes * 60000);
   const repeats = e.everyDays !== undefined; // no everyDays = one-off
+  // Events in a guideGroup share one set of tips, so each calendar entry gets the whole group's guide.
+  const guide = e.guideGroup ? data.events.filter(x => x.guideGroup === e.guideGroup).flatMap(x => x.guide ?? []) : (e.guide ?? []);
   const desc = e.cadence + (repeats && !e.confirmed ? ' (best guess - check in game)' : '') +
-    (e.guide?.length ? '\n\n' + e.guide.map(g => '- ' + g).join('\n') : '') + (e.source ? '\n\nGuide: ' + e.source : '');
+    (guide.length ? '\n\n' + guide.map(g => '- ' + g).join('\n') : '') + (e.source ? '\n\nGuide: ' + e.source : '');
   lines.push('BEGIN:VEVENT', `UID:${slug(e.name)}-s${data.server}@jnf-lordrush`, `DTSTAMP:${now}`,
     `DTSTART:${stamp(start)}`, `DTEND:${stamp(end)}`);
   if (repeats) lines.push(`RRULE:FREQ=DAILY;INTERVAL=${e.everyDays}`);

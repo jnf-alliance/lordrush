@@ -35,6 +35,7 @@ Each event looks like this:
 | `seen` | Optional log of times we've actually seen the event (or seen it announced) in game, in UTC: `["2026-12-05T14:00:00Z"]`. Add each new sighting so we can work out how often it repeats |
 | `minutes` | How long it lasts (30 = half hour, 1440 = 1 day, 10080 = 1 week) |
 | `confirmed` | `true` once we've seen it repeat on schedule; `false` shows a "best guess" tag |
+| `guideGroup` | Optional. Events with the same `guideGroup` share one card in "Events and how to play", titled with the group name (e.g. Bear Trap 1 and 2 → one "Bear Trap" card). Put the tips on the first event and leave the others' `guide` empty. Schedule and calendar still list each event separately |
 | `category` | Optional. Groups the event on the page. `"outpost"` puts it in the **Outposts** section instead of the guide cards (it still shows in the schedule and "Happening now"). Leave it out for normal events. |
 | `window` | Optional. `true` means the event can be run any time in this period, at a time R4/R5 pick |
 | `reminderMinutes` | Optional calendar alert before it starts |

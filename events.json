@@ -104,6 +104,61 @@
         "A kill event: points come from defeating enemy troops while attacking or defending.",
         "Watch your infirmary capacity so you don't lose troops outright."
       ]
+    },
+    {
+      "name": "Outpost protection ends: Level 2 castle (A)",
+      "category": "outpost",
+      "start": "2026-12-05T22:31:00Z",
+      "everyDays": 3,
+      "minutes": 30,
+      "confirmed": false,
+      "reminderMinutes": 30,
+      "cadence": "Every 3 days (best guess). Our outpost's protection ends. Be ready to defend. If the timer resets after a fight, update start to the new end time.",
+      "guide": []
+    },
+    {
+      "name": "Outpost protection ends: Level 2 castle (B)",
+      "category": "outpost",
+      "start": "2026-12-06T01:20:00Z",
+      "everyDays": 3,
+      "minutes": 30,
+      "confirmed": false,
+      "reminderMinutes": 30,
+      "cadence": "Every 3 days (best guess). Our outpost's protection ends. Be ready to defend. If the timer resets after a fight, update start to the new end time.",
+      "guide": []
+    },
+    {
+      "name": "Outpost protection ends: Level 2 tower",
+      "category": "outpost",
+      "start": "2026-12-06T08:55:00Z",
+      "everyDays": 3,
+      "minutes": 30,
+      "confirmed": false,
+      "reminderMinutes": 30,
+      "cadence": "Every 3 days (best guess). Our outpost's protection ends. Be ready to defend. If the timer resets after a fight, update start to the new end time.",
+      "guide": []
+    },
+    {
+      "name": "Outpost protection ends: Level 1 dark keep",
+      "category": "outpost",
+      "start": "2026-12-07T00:08:00Z",
+      "everyDays": 3,
+      "minutes": 30,
+      "confirmed": false,
+      "reminderMinutes": 30,
+      "cadence": "Every 3 days (best guess). Our outpost's protection ends. Be ready to defend. If the timer resets after a fight, update start to the new end time.",
+      "guide": []
+    },
+    {
+      "name": "Outpost protection ends: Level 3 dark keep",
+      "category": "outpost",
+      "start": "2026-12-07T14:44:00Z",
+      "everyDays": 3,
+      "minutes": 30,
+      "confirmed": false,
+      "reminderMinutes": 30,
+      "cadence": "Every 3 days (best guess). Our outpost's protection ends. Be ready to defend. If the timer resets after a fight, update start to the new end time.",
+      "guide": []
     }
   ]
 }

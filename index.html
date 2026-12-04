@@ -56,6 +56,12 @@ h2{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
 .chip{background:var(--ember);color:#fff;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600;white-space:nowrap}
 .sched li.on .t{color:var(--ember)}
 .empty{border:1px dashed var(--line);border-radius:10px;padding:12px 14px;color:var(--mut);font-size:15px}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+.post h3{font-size:20px;margin-bottom:6px}
+.post .pc{font:700 26px/1.2 Inter,sans-serif;font-variant-numeric:tabular-nums;margin-top:6px}
+.post .pc.soon{color:var(--ember)}
+.post .btns{margin-top:auto;padding-top:12px}
 footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 40px}
 @media(max-width:600px){.next{grid-template-columns:1fr}.cd{justify-content:flex-start}
 .sched li{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.sched li .who{grid-column:1/-1}}
@@ -88,6 +94,14 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 40px}
     <h2>Next two weeks</h2>
     <ul class="sched" id="sched"></ul>
     <p class="note">Times are in your time zone. Events marked <b>best guess</b> follow the usual rotation for this style of game and haven't been confirmed on our server yet. Always check the in-game Events screen.</p>
+  </div>
+</section>
+
+<section class="band" id="postsBand" style="padding-top:0" hidden>
+  <div class="wrap">
+    <h2>Outposts</h2>
+    <p class="note" style="margin:0 0 14px">When each outpost's protection ends, in your time zone. Timers come from in-game countdowns and can be a few minutes off. A fight can reset them.</p>
+    <div class="posts" id="posts"></div>
   </div>
 </section>
 
@@ -128,6 +142,11 @@ const gStamp = t => new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d{
 const dur = e => e.minutes * 6e4;
 const fLen = m => m >= D ? (m / D) + (m === D ? ' day' : ' days') : m >= H ? (m / H) + ' hr' : m + ' min';
 const badge = e => e.confirmed ? '' : '<span class="guess">best guess</span>';
+const OUTPOST = 'outpost';
+const isPost = e => e.category === OUTPOST;
+const postName = e => e.name.replace(/^Outpost protection ends:\s*/, '');
+const fLeft = ms => { const m = Math.floor(ms / 6e4), d = Math.floor(m / D), h = Math.floor(m % D / H);
+  return d ? `${d}d ${h}h ${m % H}m` : h ? `${h}h ${m % H}m` : `${m % H}m ${Math.floor(ms % 6e4 / 1000)}s`; };
 
 function occurrences(e, from, until) {
   const out = []; const p = e.everyDays * DAY;
@@ -154,7 +173,7 @@ document.getElementById('copyFeed').addEventListener('click', async ev => {
 });
 
 function renderGuides() {
-document.getElementById('guides').innerHTML = EVENTS.map(e => `
+document.getElementById('guides').innerHTML = EVENTS.filter(e => !isPost(e)).map(e => `
   <article class="guide">
     <h3>${esc(e.name)} ${badge(e)}</h3>
     <p class="meta">${esc(e.cadence)}</p>
@@ -187,6 +206,34 @@ function render() {
       <div class="who"><div class="nm">${esc(x.e.name)} ${badge(x.e)}</div><div class="u">${esc(fUtc(x.t))} · ${x.e.window ? fLen(x.e.minutes) + ' window, run time set by R4/R5' : fLen(x.e.minutes)}</div></div>
       <div class="tag">${x.t <= now ? 'Live' : x === n ? 'Next' : ''}</div>
     </li>`).join('');
+  renderPosts(now);
+}
+
+function renderPosts(now) {
+  const posts = EVENTS.filter(isPost).map(e => {
+    const p = e.everyDays * DAY;
+    return {e, t: e.start + Math.max(0, Math.ceil((now - e.start) / p)) * p};
+  }).sort((a, b) => a.t - b.t);
+  const box = document.getElementById('posts');
+  // Rebuild only when an end time rolls over; otherwise just tick the countdowns, so buttons aren't replaced mid-click.
+  const key = posts.map(x => x.e.name + x.t).join('|');
+  if (box.dataset.key !== key) {
+    box.dataset.key = key;
+    document.getElementById('postsBand').hidden = !posts.length;
+    box.innerHTML = posts.map(({e, t}) => `
+    <article class="post">
+      <h3>${esc(postName(e))} ${badge(e)}</h3>
+      <div>Protection ends ${esc(fDay(t))} at ${esc(fTime(t))}${tz ? ' ' + esc(tz) : ''}</div>
+      <div class="u note" style="margin:0">${esc(fUtc(t))}</div>
+      <div class="pc"></div>
+      <div class="btns"><a class="btn" href="${esc(gLink(e))}">Add to Google Calendar</a></div>
+    </article>`).join('');
+  }
+  box.querySelectorAll('.pc').forEach((el, i) => {
+    const left = posts[i].t - now;
+    el.textContent = 'in ' + fLeft(left);
+    el.classList.toggle('soon', left < 3 * 36e5);
+  });
 }
 fetch('events.json', {cache: 'no-cache'}).then(r => r.json()).then(data => {
   EVENTS = data.events.map(e => ({...e, start: Date.parse(e.start)}));

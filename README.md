@@ -34,6 +34,7 @@ Each event looks like this:
 | `everyDays` | How often it repeats, in days (2, 7, 14, 28…) |
 | `minutes` | How long it lasts (30 = half hour, 1440 = 1 day, 10080 = 1 week) |
 | `confirmed` | `true` once we've seen it repeat on schedule; `false` shows a "best guess" tag |
+| `category` | Optional. Groups the event on the page. `"outpost"` puts it in the **Outposts** section instead of the guide cards (it still shows in the schedule and "Happening now"). Leave it out for normal events. |
 | `window` | Optional. `true` means the event can be run any time in this period, at a time R4/R5 pick |
 | `reminderMinutes` | Optional calendar alert before it starts |
 | `cadence` | Plain-English schedule shown on the page |
@@ -41,6 +42,8 @@ Each event looks like this:
 | `guide` | Short how-to-play tips |
 
 **Fixing a wrong guess:** if an event shows up on a different day than the board says, change its `start` to the real start time and adjust `everyDays`. Set `confirmed` to `true` once it's right.
+
+**Outpost timers:** each outpost is an event with `"category": "outpost"`, and its `start` is when protection ends. A fight can reset the timer. When that happens, take the in-game countdown, add it to the time you read it, convert to UTC, and put that in the outpost's `start`.
 
 If the build fails (red X on the Actions tab), open the run and read the error. It names the event and field with the problem. The usual cause is a missing comma or quote in `events.json`.
 

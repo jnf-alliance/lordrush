@@ -4,6 +4,8 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 
 const data = JSON.parse(readFileSync('events.json', 'utf8'));
 const required = ['name', 'start', 'everyDays', 'minutes', 'cadence'];
+// Optional "category" groups events on the page. Add new values here and handle them in index.html.
+const categories = ['outpost'];
 
 const errors = [];
 data.events.forEach((e, i) => {
@@ -11,6 +13,7 @@ data.events.forEach((e, i) => {
   if (e.start && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(e.start)) errors.push(`${e.name}: start must look like 2026-12-04T00:00:00Z`);
   if (e.everyDays !== undefined && !(Number.isInteger(e.everyDays) && e.everyDays > 0)) errors.push(`${e.name}: everyDays must be a whole number above 0`);
   if (e.minutes !== undefined && !(Number.isInteger(e.minutes) && e.minutes > 0)) errors.push(`${e.name}: minutes must be a whole number above 0`);
+  if (e.category !== undefined && !categories.includes(e.category)) errors.push(`${e.name}: category must be one of: ${categories.join(', ')} (or left out)`);
 });
 if (errors.length) { console.error('events.json has problems:\n- ' + errors.join('\n- ')); process.exit(1); }
 
@@ -41,7 +44,7 @@ for (const e of data.events) {
   lines.push('BEGIN:VEVENT', `UID:${slug(e.name)}-s${data.server}@jnf-lordrush`, `DTSTAMP:${now}`,
     `DTSTART:${stamp(start)}`, `DTEND:${stamp(end)}`, `RRULE:FREQ=DAILY;INTERVAL=${e.everyDays}`,
     `SUMMARY:${text(e.name + (e.window ? ' window' : ''))}`, `DESCRIPTION:${text(desc)}`);
-  if (e.reminderMinutes) lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${text(e.name + ' starts soon')}`, `TRIGGER:-PT${e.reminderMinutes}M`, 'END:VALARM');
+  if (e.reminderMinutes) lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${text(`${e.name} in ${e.reminderMinutes} min`)}`, `TRIGGER:-PT${e.reminderMinutes}M`, 'END:VALARM');
   lines.push('END:VEVENT');
 }
 lines.push('END:VCALENDAR');

@@ -169,6 +169,20 @@
       "reminderMinutes": 30,
       "cadence": "Every 3 days (best guess). Our outpost's protection ends. Be ready to defend. If the timer resets after a fight, update start to the new end time.",
       "guide": []
+    },
+    {
+      "name": "Outpost protection ends: Lv 4 Arsenal",
+      "category": "outpost",
+      "start": "2026-12-04T22:15:00Z",
+      "everyDays": 3,
+      "minutes": 30,
+      "confirmed": false,
+      "reminderMinutes": 30,
+      "cadence": "Every 3 days (best guess). Our outpost's protection ends. Be ready to defend. If the timer resets after a fight, update start to the new end time.",
+      "seen": [
+        "2026-12-04T22:15:00Z"
+      ],
+      "guide": []
     }
   ]
 }

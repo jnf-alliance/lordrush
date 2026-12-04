@@ -53,6 +53,7 @@ h2{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
 .meta{color:var(--mut);font-size:14px;margin:0 0 12px}
 .guess{display:inline-block;vertical-align:middle;font:600 12px Inter,sans-serif;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 8px;margin-left:6px}
 .now{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nowl{font-size:14px;color:#b9c9bf}
+.heroNote{font-size:14px;color:#b9c9bf;margin:12px 0 0;max-width:70ch}
 .chip{background:var(--ember);color:#fff;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600;white-space:nowrap}
 .sched li.on .t{color:var(--ember)}
 .empty{border:1px dashed var(--line);border-radius:10px;padding:12px 14px;color:var(--mut);font-size:15px}
@@ -83,9 +84,10 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 40px}
       <div class="cd" id="cd" aria-live="polite"></div>
     </div>
     <div class="now" id="now"></div>
-    <div class="btns" style="margin-top:22px">
+    <div class="btns" id="subBtn" style="margin-top:22px">
       <a class="btn" href="https://discord.gg/dQav3GMuu">Join our Discord</a>
     </div>
+    <p class="heroNote">Subscribe once to get every event in your calendar. When officers update the schedule, your calendar updates on its own (Google can take several hours).</p>
   </div>
 </header>
 
@@ -107,10 +109,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 40px}
 
 <section class="band" style="padding-top:0">
   <div class="wrap">
-    <h2>Add every event to your calendar</h2>
-    <p class="note" style="margin:0 0 14px">Subscribe once. When officers update the schedule, your calendar picks up the change on its own (Google can take several hours).</p>
-    <div class="btns" id="subBtn" style="margin-bottom:16px"></div>
-    <h2 style="margin-top:36px">Events and how to play</h2>
+    <h2>Events and how to play</h2>
     <div class="guides" id="guides"></div>
   </div>
 </section>
@@ -167,10 +166,11 @@ function gLink(e) {
 
 const feed = new URL('events.ics', location.href);
 const webcal = 'webcal://' + feed.host + feed.pathname;
-document.getElementById('subBtn').innerHTML = `
+// Subscribe buttons go in front of the Discord link in the banner.
+document.getElementById('subBtn').insertAdjacentHTML('afterbegin', `
   <a class="btn primary" href="${esc('https://calendar.google.com/calendar/render?cid=' + encodeURIComponent(webcal))}">Subscribe in Google Calendar</a>
   <a class="btn" href="${esc(webcal)}">Subscribe on iPhone / Apple</a>
-  <button class="btn" id="copyFeed" type="button">Copy feed link</button>`;
+  <button class="btn" id="copyFeed" type="button">Copy feed link</button>`);
 document.getElementById('copyFeed').addEventListener('click', async ev => {
   try { await navigator.clipboard.writeText(feed.href); ev.target.textContent = 'Copied'; } catch (e) { ev.target.textContent = feed.href; }
 });

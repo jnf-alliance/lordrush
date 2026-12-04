@@ -13,9 +13,13 @@
       "cadence": "Every 2 days at 00:00 UTC, 30 minutes",
       "source": "https://lordrushhub.com/events/bear-hunt/",
       "guide": [
-        "When joining bear rallies, use Rita, Miko, Sebastian or Hyeri as your left hero. They boost lethality, which means more points.",
-        "Send your best marches to the biggest rallies, then send your other troops to the remaining rallies for extra points.",
-        "If you start a bear rally, put your best heroes on it. Save Rita, Miko, Sebastian and Hyeri as leaders for the rallies you join."
+        "Damage only: the bear never hits back, so defense, armor and health skills do nothing.",
+        "Troops: go almost all Archers (90–98%), with as little Infantry as possible.",
+        "Joining a rally: send just 1 hero. Only your first hero's top expedition skill counts, and only from the 4 joiners with the highest-level skills.",
+        "Best joining heroes, in order: Rita (+25% lethality), Hyeri (+25% lethality), Miko (+25% attack).",
+        "Strongest first: send your best army to the strongest player's rally, then your other troops to the other rallies.",
+        "Starting a rally: put Sebastian (+25% lethality) in the first slot and fill the rest with your best heroes. If you aren't leading, use him as a joiner.",
+        "Save time: tap the save slots at the top of the rally window to store a formation. Next time, one tap sends it."
       ]
     },
     {

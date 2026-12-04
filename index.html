@@ -177,6 +177,10 @@ document.getElementById('copyFeed').addEventListener('click', async ev => {
   try { await navigator.clipboard.writeText(feed.href); ev.target.textContent = 'Copied'; } catch (e) { ev.target.textContent = feed.href; }
 });
 
+// A tip that starts with a short "Label: " gets the label in bold, so long lists are easy to skim.
+const tip = g => { const m = g.match(/^([^:]{1,30}):\s+(.*)$/s);
+  return m ? `<li><b>${esc(m[1])}:</b> ${esc(m[2])}</li>` : `<li>${esc(g)}</li>`; };
+
 function renderGuides() {
   // Events sharing a guideGroup (e.g. Bear Trap 1 and 2) get one card, in order of first appearance.
   const groups = new Map();
@@ -193,7 +197,7 @@ function renderGuides() {
   <article class="guide">
     <h3>${esc(title)} ${one ? badge(evs[0]) : ''}</h3>
     ${evs.map((e, i) => `<p class="meta"${i < evs.length - 1 ? ' style="margin-bottom:4px"' : ''}>${one ? '' : `<b>${esc(e.name)}:</b> `}${esc(e.cadence)} ${one ? '' : badge(e)}</p>`).join('')}
-    ${guide.length ? '<ul>' + guide.map(g => `<li>${esc(g)}</li>`).join('') + '</ul>' : '<div class="empty">Strategy notes not added yet.</div>'}
+    ${guide.length ? '<ul>' + guide.map(tip).join('') + '</ul>' : '<div class="empty">Strategy notes not added yet.</div>'}
     <div class="btns" style="margin-top:14px">
       ${evs.filter(e => !e.scheduleUnknown).map(e => `<a class="btn" href="${esc(gLink(e))}">Add ${one ? 'to' : esc(e.name) + ' to'} Google Calendar</a>`).join('')}
       ${source ? `<a class="btn" href="${esc(source)}">Full guide</a>` : ''}

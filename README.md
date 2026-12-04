@@ -42,7 +42,7 @@ Each event looks like this:
 | `reminderMinutes` | Optional calendar alert before it starts |
 | `cadence` | Plain-English schedule shown on the page |
 | `source` | Optional link to a full guide |
-| `guide` | Short how-to-play tips |
+| `guide` | Short how-to-play tips. Start a tip with a short label and a colon (`Troops: ...`) to show the label in bold |
 
 **Fixing a wrong guess:** if an event shows up on a different day than the board says, change its `start` to the real start time and adjust `everyDays`. Set `confirmed` to `true` once it's right. Add the real time to `seen` too.
 

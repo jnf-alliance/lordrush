@@ -27,7 +27,7 @@ Event board and calendar feed for the [JNF] JustForFun alliance in the mobile ga
 - `category` is optional and groups events on the page. Allowed values are listed in `categories` in `build.mjs` (currently only `"outpost"`); the build rejects anything else. `"outpost"` events get their own "Outposts" section in `index.html` instead of a guide card, but still appear in the schedule list and "Happening now". A new category needs both a `build.mjs` entry and handling in `index.html`.
 - Outposts: `start` is when protection ends, and outpost names are `Outpost protection ends: <name>` (the page strips the prefix in the Outposts section). Timers may reset after fights. When the user reports a new countdown, convert it to a UTC end time (screenshot time + countdown) and replace that outpost's `start`. Don't add exceptions. The 3-day cycle is unverified (`confirmed: false`).
 - Keep the UIDs stable (derived from the event name + server). Renaming an event changes its UID, which makes subscribers' calendars drop the old event and add a new one; mention this when renaming.
-- Guide text is short, plain, imperative tips. Summarize sources in your own words and put the link in `source`; don't paste copied text. Don't invent mechanics: if you don't know how an event works, leave `guide` empty.
+- Guide text is short, plain, imperative tips, written for new players. A tip may start with a short label of 30 characters or less, followed by ": " (e.g. `Troops: go almost all Archers`). The page shows the label in bold. Avoid a colon in the first 30 characters otherwise. Summarize sources in your own words and put the link in `source`; don't paste copied text. Don't invent mechanics: if you don't know how an event works, leave `guide` empty.
 
 ## Before committing
 

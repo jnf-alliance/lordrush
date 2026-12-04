@@ -31,7 +31,8 @@ Each event looks like this:
 |---|---|
 | `name` | Event name shown everywhere |
 | `start` | Any one real start time, **in UTC**, written exactly like `2026-12-04T00:00:00Z` |
-| `everyDays` | How often it repeats, in days (2, 7, 14, 28…) |
+| `everyDays` | How often it repeats, in days (2, 7, 14, 28…). Leave it out for a **one-off** event that happens once at `start` |
+| `seen` | Optional log of times we've actually seen the event (or seen it announced) in game, in UTC: `["2026-12-05T14:00:00Z"]`. Add each new sighting so we can work out how often it repeats |
 | `minutes` | How long it lasts (30 = half hour, 1440 = 1 day, 10080 = 1 week) |
 | `confirmed` | `true` once we've seen it repeat on schedule; `false` shows a "best guess" tag |
 | `category` | Optional. Groups the event on the page. `"outpost"` puts it in the **Outposts** section instead of the guide cards (it still shows in the schedule and "Happening now"). Leave it out for normal events. |
@@ -41,7 +42,9 @@ Each event looks like this:
 | `source` | Optional link to a full guide |
 | `guide` | Short how-to-play tips |
 
-**Fixing a wrong guess:** if an event shows up on a different day than the board says, change its `start` to the real start time and adjust `everyDays`. Set `confirmed` to `true` once it's right.
+**Fixing a wrong guess:** if an event shows up on a different day than the board says, change its `start` to the real start time and adjust `everyDays`. Set `confirmed` to `true` once it's right. Add the real time to `seen` too.
+
+**New event, unknown schedule:** add it as a one-off (no `everyDays`) and log the time in `seen`. Once it has shown up two or three times, the gaps between the `seen` times tell you its `everyDays`.
 
 **Outpost timers:** each outpost is an event with `"category": "outpost"`, and its `start` is when protection ends. A fight can reset the timer. When that happens, take the in-game countdown, add it to the time you read it, convert to UTC, and put that in the outpost's `start`.
 

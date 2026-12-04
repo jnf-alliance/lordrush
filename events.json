@@ -106,6 +106,16 @@
       ]
     },
     {
+      "name": "Castle Battle",
+      "start": "2026-12-05T14:00:00Z",
+      "minutes": 240,
+      "cadence": "One-off for now. We don't know how often it repeats yet, so check in game for the next one.",
+      "seen": [
+        "2026-12-05T14:00:00Z"
+      ],
+      "guide": []
+    },
+    {
       "name": "Outpost protection ends: Lv 2 Armory",
       "category": "outpost",
       "start": "2026-12-05T22:31:00Z",

@@ -6,7 +6,7 @@ Event board and calendar feed for the [JNF] JustForFun alliance in the mobile ga
 
 - `events.json` is the single source of truth. The page and the calendar feed are both generated from it. Never hard-code event data anywhere else.
 - `index.html` is a self-contained page (inline CSS/JS, Google Fonts only). It fetches `events.json` at runtime and computes occurrences in the viewer's time zone.
-- `build.mjs` validates `events.json`, writes `_site/events.ics` (RFC 5545, recurring via `RRULE:FREQ=DAILY;INTERVAL=everyDays`), and copies the page and data into `_site/`. Node built-ins only, no dependencies; keep it that way.
+- `build.mjs` validates `events.json`, writes `_site/events.ics` (RFC 5545, recurring via `RRULE:FREQ=DAILY;INTERVAL=everyDays`; one-offs get no RRULE), and copies the page and data into `_site/`. Node built-ins only, no dependencies; keep it that way.
 - `.github/workflows/deploy.yml` runs the build on every push to `main` and deploys `_site/` to GitHub Pages.
 
 ## Rules
@@ -14,6 +14,10 @@ Event board and calendar feed for the [JNF] JustForFun alliance in the mobile ga
 - All times are UTC, written exactly as `2026-12-04T00:00:00Z`. Most Lordrush events start at 00:00 UTC. The user is in US Eastern time; convert anything he gives in local time (EST is UTC-5, EDT is UTC-4).
 - `start` can be any real past or future occurrence; recurrence is computed from it. When an event shows up on a different day than predicted, move `start` to the observed occurrence rather than piling on exceptions.
 - `confirmed: false` means the cadence is a best guess borrowed from Kingshot (a very similar game whose schedule matched ours when checked in Dec 2026). Only set `confirmed: true` when the user says he saw it repeat on schedule.
+- One-off events: leave out `everyDays`. The event happens once at `start`: no RRULE, no "best guess" tag, and `confirmed` doesn't apply. Use this for events whose cadence we don't know yet (e.g. Castle Battle) and for specific run times R4/R5 pick inside a window.
+- Log every sighting in `seen`, a list of UTC start times, kept sorted, no duplicates. Whenever the user reports when an event happened or is scheduled in game, recurring or one-off, add that start time to the event's `seen`. Only log times the user actually reported; never backfill from the predicted schedule. `seen` is how we learn cadence:
+  - When a one-off has 2+ sightings, tell the user the gaps and suggest an `everyDays`. Convert it to recurring only when he agrees, and keep the name so the UID stays stable.
+  - When a recurring event's sightings match its `everyDays`, suggest setting `confirmed: true`. When they don't match, say so and suggest a new `start`/`everyDays`.
 - `window: true` means the game opens a window and R4/R5 choose when to actually run the event inside it (e.g. Viking Vengeance). Don't present windows as "the event runs the whole time".
 - Alliance Championship is tracked as its sign-up day only; R4/R5 run the rest.
 - `category` is optional and groups events on the page. Allowed values are listed in `categories` in `build.mjs` (currently only `"outpost"`); the build rejects anything else. `"outpost"` events get their own "Outposts" section in `index.html` instead of a guide card, but still appear in "Next two weeks" and "Happening now". A new category needs both a `build.mjs` entry and handling in `index.html`.
@@ -32,6 +36,7 @@ Never commit `_site/`.
 
 ## Known gaps / ideas
 
-- One-off events (e.g. the specific Viking run time R4/R5 pick) aren't supported yet: every event currently repeats. A likely shape is an optional `everyDays` (omit = one-off, no RRULE) or an `exceptions`/`extra` list.
+- A recurring event can't have a one-time extra or skipped occurrence. Add a separate one-off event instead, or move `start`.
+- Most existing events have no `seen` entries yet. Add them as the user reports sightings.
 - Trap 2 for Bear Trap hasn't been added; its time slot is unknown.
 - All Out's 28-day cadence is a pure guess.

@@ -141,7 +141,9 @@ const tz = (() => { try { return new Date().toLocaleTimeString([], {timeZoneName
 const gStamp = t => new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
 const dur = e => e.minutes * 6e4;
 const fLen = m => m >= D ? (m / D) + (m === D ? ' day' : ' days') : m >= H ? (m / H) + ' hr' : m + ' min';
-const badge = e => e.confirmed ? '' : '<span class="guess">best guess</span>';
+// No everyDays = one-off: it happens once at start, and there's no cadence to guess.
+const guess = e => e.everyDays !== undefined && !e.confirmed;
+const badge = e => guess(e) ? '<span class="guess">best guess</span>' : '';
 const OUTPOST = 'outpost';
 const isPost = e => e.category === OUTPOST;
 const postName = e => e.name.replace(/^Outpost protection ends:\s*/, '');
@@ -149,6 +151,7 @@ const fLeft = ms => { const m = Math.floor(ms / 6e4), d = Math.floor(m / D), h =
   return d ? `${d}d ${h}h ${m % H}m` : h ? `${h}h ${m % H}m` : `${m % H}m ${Math.floor(ms % 6e4 / 1000)}s`; };
 
 function occurrences(e, from, until) {
+  if (e.everyDays === undefined) return e.start + dur(e) > from && e.start <= until ? [e.start] : [];
   const out = []; const p = e.everyDays * DAY;
   let k = Math.max(0, Math.ceil((from - e.start - dur(e)) / p));
   for (;; k++) { const t = e.start + k * p; if (t > until) break; if (t + dur(e) > from) out.push(t); }
@@ -157,8 +160,8 @@ function occurrences(e, from, until) {
 function gLink(e) {
   const q = new URLSearchParams({ action:'TEMPLATE', text:'Lordrush: ' + e.name,
     dates: gStamp(e.start) + '/' + gStamp(e.start + dur(e)),
-    details: '[JNF] alliance event. ' + e.cadence + (e.confirmed ? '' : ' (best guess, check in game)') });
-  q.set('recur', 'RRULE:FREQ=DAILY;INTERVAL=' + e.everyDays);
+    details: '[JNF] alliance event. ' + e.cadence + (guess(e) ? ' (best guess, check in game)' : '') });
+  if (e.everyDays !== undefined) q.set('recur', 'RRULE:FREQ=DAILY;INTERVAL=' + e.everyDays);
   return 'https://calendar.google.com/calendar/render?' + q.toString();
 }
 
@@ -192,7 +195,7 @@ function render() {
   const n = all.find(x => x.t > now);
   document.getElementById('nName').textContent = n.e.name;
   document.getElementById('nWhen').textContent = fDay(n.t) + ' at ' + fTime(n.t) + (tz ? ' ' + tz : '');
-  document.getElementById('nUtc').textContent = fUtc(n.t) + (n.e.confirmed ? '' : ' · best guess');
+  document.getElementById('nUtc').textContent = fUtc(n.t) + (guess(n.e) ? ' · best guess' : '');
   let s = Math.floor((n.t - now) / 1000);
   const parts = [['days', Math.floor(s / 86400)], ['hrs', Math.floor(s % 86400 / 3600)], ['min', Math.floor(s % 3600 / 60)], ['sec', s % 60]];
   document.getElementById('cd').innerHTML = parts.filter((p, i) => i || p[1]).map(p => `<div><b>${String(p[1]).padStart(2,'0')}</b><span>${p[0]}</span></div>`).join('');

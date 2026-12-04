@@ -3,14 +3,17 @@
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 
 const data = JSON.parse(readFileSync('events.json', 'utf8'));
-const required = ['name', 'start', 'everyDays', 'minutes', 'cadence'];
+// everyDays is optional: leave it out for a one-off event.
+const required = ['name', 'start', 'minutes', 'cadence'];
+const utc = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
 // Optional "category" groups events on the page. Add new values here and handle them in index.html.
 const categories = ['outpost'];
 
 const errors = [];
 data.events.forEach((e, i) => {
   for (const k of required) if (e[k] === undefined) errors.push(`Event ${i + 1} (${e.name ?? '?'}) is missing "${k}"`);
-  if (e.start && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(e.start)) errors.push(`${e.name}: start must look like 2026-12-04T00:00:00Z`);
+  if (e.seen !== undefined && !(Array.isArray(e.seen) && e.seen.every(s => utc.test(s)))) errors.push(`${e.name}: seen must be a list of times like "2026-12-04T00:00:00Z"`);
+  if (e.start && !utc.test(e.start)) errors.push(`${e.name}: start must look like 2026-12-04T00:00:00Z`);
   if (e.everyDays !== undefined && !(Number.isInteger(e.everyDays) && e.everyDays > 0)) errors.push(`${e.name}: everyDays must be a whole number above 0`);
   if (e.minutes !== undefined && !(Number.isInteger(e.minutes) && e.minutes > 0)) errors.push(`${e.name}: minutes must be a whole number above 0`);
   if (e.category !== undefined && !categories.includes(e.category)) errors.push(`${e.name}: category must be one of: ${categories.join(', ')} (or left out)`);
@@ -39,11 +42,13 @@ const lines = [
 for (const e of data.events) {
   const start = new Date(e.start);
   const end = new Date(start.getTime() + e.minutes * 60000);
-  const desc = e.cadence + (e.confirmed ? '' : ' (best guess - check in game)') +
+  const repeats = e.everyDays !== undefined; // no everyDays = one-off
+  const desc = e.cadence + (repeats && !e.confirmed ? ' (best guess - check in game)' : '') +
     (e.guide?.length ? '\n\n' + e.guide.map(g => '- ' + g).join('\n') : '') + (e.source ? '\n\nGuide: ' + e.source : '');
   lines.push('BEGIN:VEVENT', `UID:${slug(e.name)}-s${data.server}@jnf-lordrush`, `DTSTAMP:${now}`,
-    `DTSTART:${stamp(start)}`, `DTEND:${stamp(end)}`, `RRULE:FREQ=DAILY;INTERVAL=${e.everyDays}`,
-    `SUMMARY:${text(e.name + (e.window ? ' window' : ''))}`, `DESCRIPTION:${text(desc)}`);
+    `DTSTART:${stamp(start)}`, `DTEND:${stamp(end)}`);
+  if (repeats) lines.push(`RRULE:FREQ=DAILY;INTERVAL=${e.everyDays}`);
+  lines.push(`SUMMARY:${text(e.name + (e.window ? ' window' : ''))}`, `DESCRIPTION:${text(desc)}`);
   if (e.reminderMinutes) lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${text(`${e.name} in ${e.reminderMinutes} min`)}`, `TRIGGER:-PT${e.reminderMinutes}M`, 'END:VALARM');
   lines.push('END:VEVENT');
 }

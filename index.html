@@ -126,7 +126,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 40px}
   </div>
 </section>
 
-<footer>All times are set in UTC and converted to your local time. Event guides summarized from Lordrush Hub.</footer>
+<footer>All times are set in UTC and converted to your local time. Some event guides are summarized from Lordrush Hub; the rest are our own alliance tips.</footer>
 
 <script>
 {
@@ -151,6 +151,7 @@ const fLeft = ms => { const m = Math.floor(ms / 6e4), d = Math.floor(m / D), h =
   return d ? `${d}d ${h}h ${m % H}m` : h ? `${h}h ${m % H}m` : `${m % H}m ${Math.floor(ms % 6e4 / 1000)}s`; };
 
 function occurrences(e, from, until) {
+  if (e.scheduleUnknown) return []; // guide card only, no times yet
   if (e.everyDays === undefined) return e.start + dur(e) > from && e.start <= until ? [e.start] : [];
   const out = []; const p = e.everyDays * DAY;
   let k = Math.max(0, Math.ceil((from - e.start - dur(e)) / p));
@@ -194,7 +195,7 @@ function renderGuides() {
     ${evs.map((e, i) => `<p class="meta"${i < evs.length - 1 ? ' style="margin-bottom:4px"' : ''}>${one ? '' : `<b>${esc(e.name)}:</b> `}${esc(e.cadence)} ${one ? '' : badge(e)}</p>`).join('')}
     ${guide.length ? '<ul>' + guide.map(g => `<li>${esc(g)}</li>`).join('') + '</ul>' : '<div class="empty">Strategy notes not added yet.</div>'}
     <div class="btns" style="margin-top:14px">
-      ${evs.map(e => `<a class="btn" href="${esc(gLink(e))}">Add ${one ? 'to' : esc(e.name) + ' to'} Google Calendar</a>`).join('')}
+      ${evs.filter(e => !e.scheduleUnknown).map(e => `<a class="btn" href="${esc(gLink(e))}">Add ${one ? 'to' : esc(e.name) + ' to'} Google Calendar</a>`).join('')}
       ${source ? `<a class="btn" href="${esc(source)}">Full guide</a>` : ''}
     </div>
   </article>`;

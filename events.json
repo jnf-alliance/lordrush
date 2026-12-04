@@ -130,6 +130,19 @@
       "guide": []
     },
     {
+      "name": "Realm Trials",
+      "scheduleUnknown": true,
+      "cadence": "Runs on a schedule we haven't pinned down yet. Check in game.",
+      "guide": [
+        "Coliseum: 50% Infantry, 10% Cavalry, 40% Archers",
+        "Forest of Life: 50% Infantry, 15% Cavalry, 35% Archers",
+        "Crystal Cave: 60% Infantry, 20% Cavalry, 20% Archers",
+        "Knowledge Nexus: 50% Infantry, 20% Cavalry, 30% Archers",
+        "Molten Fort: 60% Infantry, 15% Cavalry, 25% Archers",
+        "Radiant Spire: 50% Infantry, 15% Cavalry, 35% Archers"
+      ]
+    },
+    {
       "name": "Outpost protection ends: Lv 2 Armory",
       "category": "outpost",
       "start": "2026-12-05T22:31:00Z",

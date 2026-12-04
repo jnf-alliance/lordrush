@@ -4,14 +4,19 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 
 const data = JSON.parse(readFileSync('events.json', 'utf8'));
 // everyDays is optional: leave it out for a one-off event.
+// scheduleUnknown: true = guide card only (no start/minutes, not in the schedule or the feed).
 const required = ['name', 'start', 'minutes', 'cadence'];
+const requiredUnscheduled = ['name', 'cadence'];
+const scheduled = e => e.scheduleUnknown !== true;
 const utc = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
 // Optional "category" groups events on the page. Add new values here and handle them in index.html.
 const categories = ['outpost'];
 
 const errors = [];
 data.events.forEach((e, i) => {
-  for (const k of required) if (e[k] === undefined) errors.push(`Event ${i + 1} (${e.name ?? '?'}) is missing "${k}"`);
+  if (e.scheduleUnknown !== undefined && typeof e.scheduleUnknown !== 'boolean') errors.push(`${e.name}: scheduleUnknown must be true or false`);
+  if (!scheduled(e) && (e.start ?? e.everyDays ?? e.minutes) !== undefined) errors.push(`${e.name}: has scheduleUnknown but also start/everyDays/minutes; remove scheduleUnknown once the schedule is known`);
+  for (const k of scheduled(e) ? required : requiredUnscheduled) if (e[k] === undefined) errors.push(`Event ${i + 1} (${e.name ?? '?'}) is missing "${k}"`);
   if (e.seen !== undefined && !(Array.isArray(e.seen) && e.seen.every(s => utc.test(s)))) errors.push(`${e.name}: seen must be a list of times like "2026-12-04T00:00:00Z"`);
   if (e.start && !utc.test(e.start)) errors.push(`${e.name}: start must look like 2026-12-04T00:00:00Z`);
   if (e.everyDays !== undefined && !(Number.isInteger(e.everyDays) && e.everyDays > 0)) errors.push(`${e.name}: everyDays must be a whole number above 0`);
@@ -40,7 +45,7 @@ const lines = [
   'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//JNF//Lordrush Events//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
   `X-WR-CALNAME:${text(data.alliance + ' Lordrush Events')}`, 'REFRESH-INTERVAL;VALUE=DURATION:PT6H', 'X-PUBLISHED-TTL:PT6H'
 ];
-for (const e of data.events) {
+for (const e of data.events.filter(scheduled)) {
   const start = new Date(e.start);
   const end = new Date(start.getTime() + e.minutes * 60000);
   const repeats = e.everyDays !== undefined; // no everyDays = one-off
@@ -61,4 +66,5 @@ mkdirSync('_site', { recursive: true });
 writeFileSync('_site/events.ics', lines.map(fold).join('\r\n') + '\r\n');
 copyFileSync('index.html', '_site/index.html');
 copyFileSync('events.json', '_site/events.json');
-console.log(`Built _site/ with ${data.events.length} events.`);
+const nSched = data.events.filter(scheduled).length, nGuide = data.events.length - nSched;
+console.log(`Built _site/ with ${nSched} events${nGuide ? ` (+${nGuide} guide-only)` : ""}.`);

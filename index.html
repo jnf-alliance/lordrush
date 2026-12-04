@@ -93,8 +93,9 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 40px}
 
 <section class="band">
   <div class="wrap">
-    <h2>Next two weeks</h2>
+    <h2 id="schedTitle">Next 7 days</h2>
     <ul class="sched" id="sched"></ul>
+    <div class="btns" style="margin-top:16px"><button class="btn" id="schedMore" type="button" aria-controls="sched" aria-expanded="false">Show next 2 weeks</button></div>
     <p class="note">Times are in your time zone. Events marked <b>best guess</b> follow the usual rotation for this style of game and haven't been confirmed on our server yet. Always check the in-game Events screen.</p>
   </div>
 </section>
@@ -200,6 +201,17 @@ function renderGuides() {
   }).join('');
 }
 
+// The schedule shows 7 days by default; the button toggles the full 14.
+let schedDays = 7;
+document.getElementById('schedMore').addEventListener('click', ev => {
+  schedDays = schedDays === 7 ? 14 : 7;
+  const more = schedDays === 14;
+  ev.currentTarget.textContent = more ? 'Show next 7 days only' : 'Show next 2 weeks';
+  ev.currentTarget.setAttribute('aria-expanded', String(more));
+  document.getElementById('schedTitle').textContent = more ? 'Next two weeks' : 'Next 7 days';
+  render();
+});
+
 function render() {
   const now = Date.now();
   const all = EVENTS.flatMap(e => occurrences(e, now, now + 14 * DAY).map(t => ({e, t}))).sort((a,b) => a.t - b.t);
@@ -215,7 +227,8 @@ function render() {
     const left = x.t + dur(x.e) - now, h = Math.floor(left / 36e5);
     return `<span class="chip">${esc(x.e.name)}${x.e.window ? ' window' : ''} · ends in ${h >= 24 ? Math.floor(h / 24) + 'd ' + (h % 24) + 'h' : h + 'h ' + Math.floor(left % 36e5 / 6e4) + 'm'}</span>`;
   }).join('') : '';
-  document.getElementById('sched').innerHTML = all.map(x => `
+  const shown = schedDays === 14 ? all : all.filter(x => x.t < now + schedDays * DAY);
+  document.getElementById('sched').innerHTML = shown.map(x => `
     <li class="${x.t <= now ? 'on' : ''}">
       <div><div class="t">${esc(fTime(x.t))}</div><div class="d">${esc(fDay(x.t))}</div></div>
       <div class="who"><div class="nm">${esc(x.e.name)} ${badge(x.e)}</div><div class="u">${esc(fUtc(x.t))} · ${x.e.window ? fLen(x.e.minutes) + ' window, run time set by R4/R5' : fLen(x.e.minutes)}</div></div>

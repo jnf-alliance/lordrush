@@ -5,7 +5,7 @@ Event board and calendar feed for the [JNF] JustForFun alliance in the mobile ga
 ## How it works
 
 - `events.json` is the single source of truth. The page and the calendar feed are both generated from it. Never hard-code event data anywhere else.
-- `index.html` is a self-contained page (inline CSS/JS, Google Fonts only). It fetches `events.json` at runtime and computes occurrences in the viewer's time zone.
+- `index.html` is a self-contained page (inline CSS/JS; the only outside resources are Google Fonts and the GoatCounter visit counter, dashboard at https://jnf-lordrush.goatcounter.com. Don't add other third-party scripts or trackers without asking). It fetches `events.json` at runtime and computes occurrences in the viewer's time zone.
 - `build.mjs` validates `events.json`, writes `_site/events.ics` (RFC 5545, recurring via `RRULE:FREQ=DAILY;INTERVAL=everyDays`; one-offs get no RRULE), and copies the page and data into `_site/`. Node built-ins only, no dependencies; keep it that way.
 - `.github/workflows/deploy.yml` runs the build on every push to `main` and deploys `_site/` to GitHub Pages.
 

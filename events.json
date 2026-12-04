@@ -106,7 +106,7 @@
       ]
     },
     {
-      "name": "Outpost protection ends: Level 2 castle (A)",
+      "name": "Outpost protection ends: Lv 2 Armory",
       "category": "outpost",
       "start": "2026-12-05T22:31:00Z",
       "everyDays": 3,
@@ -117,7 +117,7 @@
       "guide": []
     },
     {
-      "name": "Outpost protection ends: Level 2 castle (B)",
+      "name": "Outpost protection ends: Lv 2 Arsenal",
       "category": "outpost",
       "start": "2026-12-06T01:20:00Z",
       "everyDays": 3,
@@ -128,7 +128,7 @@
       "guide": []
     },
     {
-      "name": "Outpost protection ends: Level 2 tower",
+      "name": "Outpost protection ends: Lv 2 Drill Camp",
       "category": "outpost",
       "start": "2026-12-06T08:55:00Z",
       "everyDays": 3,
@@ -139,7 +139,7 @@
       "guide": []
     },
     {
-      "name": "Outpost protection ends: Level 1 dark keep",
+      "name": "Outpost protection ends: Lv 1 Builder's Guild",
       "category": "outpost",
       "start": "2026-12-07T00:08:00Z",
       "everyDays": 3,
@@ -150,7 +150,7 @@
       "guide": []
     },
     {
-      "name": "Outpost protection ends: Level 3 dark keep",
+      "name": "Outpost protection ends: Lv 3 Builder's Guild",
       "category": "outpost",
       "start": "2026-12-07T14:44:00Z",
       "everyDays": 3,

@@ -95,7 +95,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 40px}
 
 <section class="band">
   <div class="wrap">
-    <h2 id="schedTitle">Next 7 days</h2>
+    <h2 id="schedTitle">Next 2 days</h2>
     <ul class="sched" id="sched"></ul>
     <div class="btns" style="margin-top:16px"><button class="btn" id="schedMore" type="button" aria-controls="sched" aria-expanded="false">Show next 2 weeks</button></div>
     <p class="note">Times are in your time zone. Events marked <b>best guess</b> follow the usual rotation for this style of game and haven't been confirmed on our server yet. Always check the in-game Events screen.</p>
@@ -208,14 +208,14 @@ function renderGuides() {
   }).join('');
 }
 
-// The schedule shows 7 days by default; the button toggles the full 14.
-let schedDays = 7;
+// The schedule shows 2 days by default; the button toggles the full 14.
+let schedDays = 2;
 document.getElementById('schedMore').addEventListener('click', ev => {
-  schedDays = schedDays === 7 ? 14 : 7;
+  schedDays = schedDays === 2 ? 14 : 2;
   const more = schedDays === 14;
-  ev.currentTarget.textContent = more ? 'Show next 7 days only' : 'Show next 2 weeks';
+  ev.currentTarget.textContent = more ? 'Show next 2 days only' : 'Show next 2 weeks';
   ev.currentTarget.setAttribute('aria-expanded', String(more));
-  document.getElementById('schedTitle').textContent = more ? 'Next two weeks' : 'Next 7 days';
+  document.getElementById('schedTitle').textContent = more ? 'Next two weeks' : 'Next 2 days';
   render();
 });
 

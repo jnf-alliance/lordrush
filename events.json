@@ -29,7 +29,7 @@
       "start": "2026-12-08T19:00:00Z",
       "everyDays": 2,
       "minutes": 30,
-      "confirmed": false,
+      "confirmed": true,
       "reminderMinutes": 15,
       "cadence": "Every 2 days at 19:00 UTC, 30 minutes",
       "source": "https://lordrushhub.com/events/bear-hunt/",

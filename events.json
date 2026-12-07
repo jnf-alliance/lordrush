@@ -44,7 +44,7 @@
       "start": "2026-11-30T00:00:00Z",
       "everyDays": 7,
       "minutes": 1440,
-      "confirmed": false,
+      "confirmed": true,
       "cadence": "Weekly. Sign up on day 1 (Monday UTC). R4/R5 run the event after that.",
       "guide": [
         "Sign up on the first day. If you miss it, you can't play that week.",
@@ -152,11 +152,9 @@
       "name": "Outpost protection ends: Lv 2 Armory",
       "category": "outpost",
       "start": "2026-12-05T22:31:00Z",
-      "everyDays": 3,
       "minutes": 30,
-      "confirmed": false,
       "reminderMinutes": 30,
-      "cadence": "Every 3 days (best guess). Our outpost's protection ends. Be ready to defend. If the timer resets after a fight, update start to the new end time.",
+      "cadence": "Our outpost's protection ends. Be ready to defend. After we capture it again, post the new countdown so officers can update the timer.",
       "seen": [
         "2026-12-05T22:31:00Z"
       ],
@@ -166,11 +164,9 @@
       "name": "Outpost protection ends: Lv 2 Arsenal",
       "category": "outpost",
       "start": "2026-12-06T01:20:00Z",
-      "everyDays": 3,
       "minutes": 30,
-      "confirmed": false,
       "reminderMinutes": 30,
-      "cadence": "Every 3 days (best guess). Our outpost's protection ends. Be ready to defend. If the timer resets after a fight, update start to the new end time.",
+      "cadence": "Our outpost's protection ends. Be ready to defend. After we capture it again, post the new countdown so officers can update the timer.",
       "seen": [
         "2026-12-06T01:20:00Z"
       ],
@@ -180,11 +176,9 @@
       "name": "Outpost protection ends: Lv 2 Drill Camp",
       "category": "outpost",
       "start": "2026-12-06T08:55:00Z",
-      "everyDays": 3,
       "minutes": 30,
-      "confirmed": false,
       "reminderMinutes": 30,
-      "cadence": "Every 3 days (best guess). Our outpost's protection ends. Be ready to defend. If the timer resets after a fight, update start to the new end time.",
+      "cadence": "Our outpost's protection ends. Be ready to defend. After we capture it again, post the new countdown so officers can update the timer.",
       "seen": [
         "2026-12-06T08:55:00Z"
       ],
@@ -194,11 +188,9 @@
       "name": "Outpost protection ends: Lv 1 Builder's Guild",
       "category": "outpost",
       "start": "2026-12-07T00:08:00Z",
-      "everyDays": 3,
       "minutes": 30,
-      "confirmed": false,
       "reminderMinutes": 30,
-      "cadence": "Every 3 days (best guess). Our outpost's protection ends. Be ready to defend. If the timer resets after a fight, update start to the new end time.",
+      "cadence": "Our outpost's protection ends. Be ready to defend. After we capture it again, post the new countdown so officers can update the timer.",
       "seen": [
         "2026-12-07T00:08:00Z"
       ],
@@ -208,11 +200,9 @@
       "name": "Outpost protection ends: Lv 3 Builder's Guild",
       "category": "outpost",
       "start": "2026-12-07T14:44:00Z",
-      "everyDays": 3,
       "minutes": 30,
-      "confirmed": false,
       "reminderMinutes": 30,
-      "cadence": "Every 3 days (best guess). Our outpost's protection ends. Be ready to defend. If the timer resets after a fight, update start to the new end time.",
+      "cadence": "Our outpost's protection ends. Be ready to defend. After we capture it again, post the new countdown so officers can update the timer.",
       "seen": [
         "2026-12-07T14:44:00Z"
       ],
@@ -222,11 +212,9 @@
       "name": "Outpost protection ends: Lv 4 Arsenal",
       "category": "outpost",
       "start": "2026-12-07T22:47:00Z",
-      "everyDays": 3,
       "minutes": 30,
-      "confirmed": false,
       "reminderMinutes": 30,
-      "cadence": "Every 3 days (best guess). Our outpost's protection ends. Be ready to defend. If the timer resets after a fight, update start to the new end time.",
+      "cadence": "Our outpost's protection ends. Be ready to defend. After we capture it again, post the new countdown so officers can update the timer.",
       "seen": [
         "2026-12-04T22:15:00Z",
         "2026-12-07T22:47:00Z"

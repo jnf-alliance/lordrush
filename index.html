@@ -105,7 +105,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 40px}
 <section class="band" id="postsBand" style="padding-top:0" hidden>
   <div class="wrap">
     <h2>Outposts</h2>
-    <p class="note" style="margin:0 0 14px">When each outpost's protection ends, in your time zone. Timers come from in-game countdowns and can be a few minutes off. A fight can reset them.</p>
+    <p class="note" style="margin:0 0 14px">When each outpost's protection ends, in your time zone. Timers come from in-game countdowns and can be a few minutes off. Protection restarts when we capture an outpost, so each timer is updated after the fight.</p>
     <div class="posts" id="posts"></div>
   </div>
 </section>
@@ -245,27 +245,32 @@ function render() {
 }
 
 function renderPosts(now) {
+  // Outposts are one-offs: protection restarts when we capture, so there's no schedule to predict.
+  // Once the end time passes, the card waits for an officer to enter the new end time.
   const posts = EVENTS.filter(isPost).map(e => {
-    const p = e.everyDays * DAY;
-    return {e, t: e.start + Math.max(0, Math.ceil((now - e.start) / p)) * p};
-  }).sort((a, b) => a.t - b.t);
+    let t = e.start;
+    if (e.everyDays !== undefined) { const p = e.everyDays * DAY; t += Math.max(0, Math.ceil((now - e.start) / p)) * p; }
+    return {e, t, over: t <= now};
+  }).sort((a, b) => a.over - b.over || (a.over ? b.t - a.t : a.t - b.t));
   const box = document.getElementById('posts');
   // Rebuild only when an end time rolls over; otherwise just tick the countdowns, so buttons aren't replaced mid-click.
-  const key = posts.map(x => x.e.name + x.t).join('|');
+  const key = posts.map(x => x.e.name + x.t + x.over).join('|');
   if (box.dataset.key !== key) {
     box.dataset.key = key;
     document.getElementById('postsBand').hidden = !posts.length;
-    box.innerHTML = posts.map(({e, t}) => `
+    box.innerHTML = posts.map(({e, t, over}) => `
     <article class="post">
       <h3>${esc(postName(e))} ${badge(e)}</h3>
-      <div>Protection ends ${esc(fDay(t))} at ${esc(fTime(t))}${tz ? ' ' + esc(tz) : ''}</div>
+      <div>Protection ${over ? 'ended' : 'ends'} ${esc(fDay(t))} at ${esc(fTime(t))}${tz ? ' ' + esc(tz) : ''}</div>
       <div class="u note" style="margin:0">${esc(fUtc(t))}</div>
-      <div class="pc"></div>
-      <div class="btns"><a class="btn" href="${esc(gLink(e))}">Add to Google Calendar</a></div>
+      ${over ? '<div class="empty" style="margin-top:8px">Waiting for the new timer. Post the countdown in Discord after we capture it.</div>'
+        : `<div class="pc"></div>
+      <div class="btns"><a class="btn" href="${esc(gLink(e))}">Add to Google Calendar</a></div>`}
     </article>`).join('');
   }
+  const live = posts.filter(x => !x.over);
   box.querySelectorAll('.pc').forEach((el, i) => {
-    const left = posts[i].t - now;
+    const left = live[i].t - now;
     el.textContent = 'in ' + fLeft(left);
     el.classList.toggle('soon', left < 3 * 36e5);
   });

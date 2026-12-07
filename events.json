@@ -26,15 +26,16 @@
     {
       "name": "Bear Trap 2",
       "guideGroup": "Bear Trap",
-      "start": "2026-12-04T20:30:00Z",
+      "start": "2026-12-08T19:00:00Z",
       "everyDays": 2,
       "minutes": 30,
       "confirmed": false,
       "reminderMinutes": 15,
-      "cadence": "Every 2 days at 20:30 UTC, 30 minutes",
+      "cadence": "Every 2 days at 19:00 UTC, 30 minutes",
       "source": "https://lordrushhub.com/events/bear-hunt/",
       "seen": [
-        "2026-12-04T20:30:00Z"
+        "2026-12-04T20:30:00Z",
+        "2026-12-08T19:00:00Z"
       ],
       "guide": []
     },

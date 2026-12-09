@@ -136,6 +136,30 @@
       "guide": []
     },
     {
+      "name": "Swordland Showdown Legion 1",
+      "guideGroup": "Swordland Showdown",
+      "start": "2026-12-13T14:00:00Z",
+      "minutes": 60,
+      "reminderMinutes": 15,
+      "cadence": "Sun Dec 13 at 14:00 UTC, about 1 hour (length not verified yet). Repeat schedule not known yet.",
+      "seen": [
+        "2026-12-13T14:00:00Z"
+      ],
+      "guide": []
+    },
+    {
+      "name": "Swordland Showdown Legion 2",
+      "guideGroup": "Swordland Showdown",
+      "start": "2026-12-13T02:00:00Z",
+      "minutes": 60,
+      "reminderMinutes": 15,
+      "cadence": "Sun Dec 13 at 02:00 UTC, about 1 hour (length not verified yet). Repeat schedule not known yet.",
+      "seen": [
+        "2026-12-13T02:00:00Z"
+      ],
+      "guide": []
+    },
+    {
       "name": "Realm Trials",
       "scheduleUnknown": true,
       "cadence": "Runs on a schedule we haven't pinned down yet. Check in game.",

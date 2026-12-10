@@ -175,73 +175,79 @@
     {
       "name": "Outpost protection ends: Lv 2 Armory",
       "category": "outpost",
-      "start": "2026-12-05T22:31:00Z",
-      "minutes": 30,
+      "start": "2026-12-13T05:44:00Z",
+      "minutes": 1440,
       "reminderMinutes": 30,
-      "cadence": "Our outpost's protection ends. Be ready to defend. After we capture it again, post the new countdown so officers can update the timer.",
+      "cadence": "Protection ends, then it's open to attack for 24 hours. Be ready to defend. After a capture, post the new countdown so officers can update the timer.",
       "seen": [
-        "2026-12-05T22:31:00Z"
+        "2026-12-05T22:31:00Z",
+        "2026-12-13T05:44:00Z"
       ],
       "guide": []
     },
     {
       "name": "Outpost protection ends: Lv 2 Arsenal",
       "category": "outpost",
-      "start": "2026-12-06T01:20:00Z",
-      "minutes": 30,
+      "start": "2026-12-10T01:19:00Z",
+      "minutes": 1440,
       "reminderMinutes": 30,
-      "cadence": "Our outpost's protection ends. Be ready to defend. After we capture it again, post the new countdown so officers can update the timer.",
+      "cadence": "Protection ends, then it's open to attack for 24 hours. Be ready to defend. After a capture, post the new countdown so officers can update the timer.",
       "seen": [
-        "2026-12-06T01:20:00Z"
+        "2026-12-06T01:20:00Z",
+        "2026-12-10T01:19:00Z"
       ],
       "guide": []
     },
     {
       "name": "Outpost protection ends: Lv 2 Drill Camp",
       "category": "outpost",
-      "start": "2026-12-06T08:55:00Z",
-      "minutes": 30,
+      "start": "2026-12-10T08:54:00Z",
+      "minutes": 1440,
       "reminderMinutes": 30,
-      "cadence": "Our outpost's protection ends. Be ready to defend. After we capture it again, post the new countdown so officers can update the timer.",
+      "cadence": "Protection ends, then it's open to attack for 24 hours. Be ready to defend. After a capture, post the new countdown so officers can update the timer.",
       "seen": [
-        "2026-12-06T08:55:00Z"
+        "2026-12-06T08:55:00Z",
+        "2026-12-10T08:54:00Z"
       ],
       "guide": []
     },
     {
       "name": "Outpost protection ends: Lv 1 Builder's Guild",
       "category": "outpost",
-      "start": "2026-12-07T00:08:00Z",
-      "minutes": 30,
+      "start": "2026-12-11T00:08:00Z",
+      "minutes": 1440,
       "reminderMinutes": 30,
-      "cadence": "Our outpost's protection ends. Be ready to defend. After we capture it again, post the new countdown so officers can update the timer.",
+      "cadence": "Protection ends, then it's open to attack for 24 hours. Be ready to defend. After a capture, post the new countdown so officers can update the timer.",
       "seen": [
-        "2026-12-07T00:08:00Z"
+        "2026-12-07T00:08:00Z",
+        "2026-12-11T00:08:00Z"
       ],
       "guide": []
     },
     {
       "name": "Outpost protection ends: Lv 3 Builder's Guild",
       "category": "outpost",
-      "start": "2026-12-07T14:44:00Z",
-      "minutes": 30,
+      "start": "2026-12-10T15:17:00Z",
+      "minutes": 1440,
       "reminderMinutes": 30,
-      "cadence": "Our outpost's protection ends. Be ready to defend. After we capture it again, post the new countdown so officers can update the timer.",
+      "cadence": "Protection ends, then it's open to attack for 24 hours. Be ready to defend. After a capture, post the new countdown so officers can update the timer.",
       "seen": [
-        "2026-12-07T14:44:00Z"
+        "2026-12-07T14:44:00Z",
+        "2026-12-10T15:17:00Z"
       ],
       "guide": []
     },
     {
       "name": "Outpost protection ends: Lv 4 Arsenal",
       "category": "outpost",
-      "start": "2026-12-07T22:47:00Z",
-      "minutes": 30,
+      "start": "2026-12-10T23:26:00Z",
+      "minutes": 1440,
       "reminderMinutes": 30,
-      "cadence": "Our outpost's protection ends. Be ready to defend. After we capture it again, post the new countdown so officers can update the timer.",
+      "cadence": "Protection ends, then it's open to attack for 24 hours. Be ready to defend. After a capture, post the new countdown so officers can update the timer.",
       "seen": [
         "2026-12-04T22:15:00Z",
-        "2026-12-07T22:47:00Z"
+        "2026-12-07T22:47:00Z",
+        "2026-12-10T23:26:00Z"
       ],
       "guide": []
     }

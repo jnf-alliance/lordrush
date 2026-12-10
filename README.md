@@ -48,7 +48,7 @@ Each event looks like this:
 
 **New event, unknown schedule:** add it as a one-off (no `everyDays`) and log the time in `seen`. Once it has shown up two or three times, the gaps between the `seen` times tell you its `everyDays`.
 
-**Outpost timers:** each outpost is an event with `"category": "outpost"`, and its `start` is when protection ends. Outposts have no `everyDays`: protection restarts whenever we capture the outpost, so once the end time passes the site shows "Waiting for the new timer". After a capture, take the in-game countdown, add it to the time you read it, convert to UTC, and put that in the outpost's `start` (and add it to `seen`).
+**Outpost timers:** each outpost is an event with `"category": "outpost"`, and its `start` is when protection ends. `minutes` is 1440: after protection ends, the outpost is open to attack ("Vulnerable") for 24 hours, then protected again for 3 days. A capture restarts the 3 days, so outposts have no `everyDays`; once the window has passed the site shows "Waiting for the new timer". To update, take the countdown from Battle > Outpost and add it to the time you read it, in UTC. A **Protected** countdown gives `start` directly. A **Vulnerable** countdown is when protection comes back, so `start` is 24 hours before that. Add the new `start` to `seen` too.
 
 If the build fails (red X on the Actions tab), open the run and read the error. It names the event and field with the problem. The usual cause is a missing comma or quote in `events.json`.
 

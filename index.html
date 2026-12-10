@@ -105,7 +105,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 40px}
 <section class="band" id="postsBand" style="padding-top:0" hidden>
   <div class="wrap">
     <h2>Outposts</h2>
-    <p class="note" style="margin:0 0 14px">When each outpost's protection ends, in your time zone. Timers come from in-game countdowns and can be a few minutes off. Protection restarts when we capture an outpost, so each timer is updated after the fight.</p>
+    <p class="note" style="margin:0 0 14px">When each outpost can be attacked, in your time zone. Protection lasts 3 days, then the outpost is open to attack for 24 hours. A capture restarts protection, so timers are updated after each fight. Times come from in-game countdowns and can be a few minutes off.</p>
     <div class="posts" id="posts"></div>
   </div>
 </section>
@@ -232,7 +232,7 @@ function render() {
   document.getElementById('cd').innerHTML = parts.filter((p, i) => i || p[1]).map(p => `<div><b>${String(p[1]).padStart(2,'0')}</b><span>${p[0]}</span></div>`).join('');
   document.getElementById('now').innerHTML = live.length ? '<span class="nowl">Happening now:</span> ' + live.map(x => {
     const left = x.t + dur(x.e) - now, h = Math.floor(left / 36e5);
-    return `<span class="chip">${esc(x.e.name)}${x.e.window ? ' window' : ''} · ends in ${h >= 24 ? Math.floor(h / 24) + 'd ' + (h % 24) + 'h' : h + 'h ' + Math.floor(left % 36e5 / 6e4) + 'm'}</span>`;
+    return `<span class="chip">${isPost(x.e) ? esc(postName(x.e)) + ' open to attack' : esc(x.e.name) + (x.e.window ? ' window' : '')} · ${isPost(x.e) ? 'protected' : 'ends'} in ${h >= 24 ? Math.floor(h / 24) + 'd ' + (h % 24) + 'h' : h + 'h ' + Math.floor(left % 36e5 / 6e4) + 'm'}</span>`;
   }).join('') : '';
   const shown = schedDays === 14 ? all : all.filter(x => x.t < now + schedDays * DAY);
   document.getElementById('sched').innerHTML = shown.map(x => `
@@ -245,34 +245,42 @@ function render() {
 }
 
 function renderPosts(now) {
-  // Outposts are one-offs: protection restarts when we capture, so there's no schedule to predict.
-  // Once the end time passes, the card waits for an officer to enter the new end time.
+  // Outposts are one-offs: start = protection ends, minutes = how long it's then open to attack (24h).
+  // A capture restarts protection, so after the window the card waits for an officer to enter the new time.
+  // state: 0 = open to attack now, 1 = protected, 2 = waiting for a new timer.
   const posts = EVENTS.filter(isPost).map(e => {
     let t = e.start;
-    if (e.everyDays !== undefined) { const p = e.everyDays * DAY; t += Math.max(0, Math.ceil((now - e.start) / p)) * p; }
-    return {e, t, over: t <= now};
-  }).sort((a, b) => a.over - b.over || (a.over ? b.t - a.t : a.t - b.t));
+    if (e.everyDays !== undefined) { const p = e.everyDays * DAY; t += Math.max(0, Math.ceil((now - e.start - dur(e)) / p)) * p; }
+    const end = t + dur(e);
+    return {e, t, end, state: now < t ? 1 : now < end ? 0 : 2};
+  }).sort((a, b) => a.state - b.state || (a.state === 2 ? b.t - a.t : a.state ? a.t - b.t : a.end - b.end));
   const box = document.getElementById('posts');
-  // Rebuild only when an end time rolls over; otherwise just tick the countdowns, so buttons aren't replaced mid-click.
-  const key = posts.map(x => x.e.name + x.t + x.over).join('|');
+  const when = t => `${esc(fDay(t))} at ${esc(fTime(t))}${tz ? ' ' + esc(tz) : ''}`;
+  // Rebuild only when an outpost changes state; otherwise just tick the countdowns, so buttons aren't replaced mid-click.
+  const key = posts.map(x => x.e.name + x.t + x.state).join('|');
   if (box.dataset.key !== key) {
     box.dataset.key = key;
     document.getElementById('postsBand').hidden = !posts.length;
-    box.innerHTML = posts.map(({e, t, over}) => `
+    box.innerHTML = posts.map(({e, t, end, state}) => `
     <article class="post">
       <h3>${esc(postName(e))} ${badge(e)}</h3>
-      <div>Protection ${over ? 'ended' : 'ends'} ${esc(fDay(t))} at ${esc(fTime(t))}${tz ? ' ' + esc(tz) : ''}</div>
+      ${state === 0 ? `<div><b>Open to attack now.</b> Protected again ${when(end)}</div>
+      <div class="u note" style="margin:0">${esc(fUtc(end))}</div>
+      <div class="pc"></div>`
+      : state === 1 ? `<div>Protection ends ${when(t)}</div>
       <div class="u note" style="margin:0">${esc(fUtc(t))}</div>
-      ${over ? '<div class="empty" style="margin-top:8px">Waiting for the new timer. Post the countdown in Discord after we capture it.</div>'
-        : `<div class="pc"></div>
-      <div class="btns"><a class="btn" href="${esc(gLink(e))}">Add to Google Calendar</a></div>`}
+      <div class="pc"></div>
+      <div class="btns"><a class="btn" href="${esc(gLink(e))}">Add to Google Calendar</a></div>`
+      : `<div>Protection ended ${when(t)}</div>
+      <div class="u note" style="margin:0">${esc(fUtc(t))}</div>
+      <div class="empty" style="margin-top:8px">Waiting for the new timer. Post the countdown in Discord.</div>`}
     </article>`).join('');
   }
-  const live = posts.filter(x => !x.over);
+  const ticking = posts.filter(x => x.state < 2);
   box.querySelectorAll('.pc').forEach((el, i) => {
-    const left = live[i].t - now;
-    el.textContent = 'in ' + fLeft(left);
-    el.classList.toggle('soon', left < 3 * 36e5);
+    const x = ticking[i], open = x.state === 0, left = (open ? x.end : x.t) - now;
+    el.textContent = (open ? 'protected in ' : 'open to attack in ') + fLeft(left);
+    el.classList.toggle('soon', open || left < 3 * 36e5);
   });
 }
 fetch('events.json', {cache: 'no-cache'}).then(r => r.json()).then(data => {
